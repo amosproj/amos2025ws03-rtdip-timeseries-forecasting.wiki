@@ -26,7 +26,7 @@ License: CC BY 4.0
 ### Tennessee Eastman Process (TEP)
 Link: https://www.kaggle.com/datasets/averkij/tennessee-eastman-process-simulation-dataset <br>
 Simulated chemical plant data with 52 variables sampled every 3 minutes. Includes reactor, condenser, separator, compressor, and stripper operations. Datasets cover 25-48 hours with 21 different fault types plus normal operation. <br>
-License: Unknown
+License: Custom (https://dataverse.harvard.edu/dataset.xhtml?persistentId=doi:10.7910/DVN/6C3JR1&version=1.0&selectTab=termsTab)
 ### Microsoft Azure Predictive Maintenance Dataset
 Link: https://www.kaggle.com/datasets/arnabbiswas1/microsoft-azure-predictive-maintenance <br>
 Synthetic data from 100 machines over one year. Hourly readings from 4 sensors (voltage, rotation, pressure, vibration). Includes maintenance logs, error codes, and 761 component failures across 5 failure types. <br>
