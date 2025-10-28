@@ -6,7 +6,7 @@ License: MIT
 
 ## Energy Sector and Renewable Generation
 ### Kelmarsh Wind Farm SCADA Data
-Link: https://zenodo.org/record/5841834
+Link: https://zenodo.org/record/5841834 <br>
 Real wind farm data from 6 turbines over 5.5 years (2016-2021). Sampled every 10 minutes with 40+ variables including wind conditions, power output, temperatures, rotor speed, and equipment status. Includes event logs.
 License: CC BY 4.0
 ### PSML (Power System Machine Learning) Dataset
