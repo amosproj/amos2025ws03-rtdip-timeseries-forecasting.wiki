@@ -1,6 +1,7 @@
 ## Oil and Gas Industry Datasets
 ### 3W Dataset (Petrobras Oil Wells)
 Link: https://github.com/ricardovvargas/3w_dataset
+
 Real oil well data from Petrobras offshore operations. Contains 1,984 instances with 8 key variables (pressure, temperature, flow rates). Includes normal operations plus 8 types of faults across 21 scenarios. Data in CSV format.
 License: MIT 
 
