@@ -31,3 +31,14 @@ License: Custom (https://dataverse.harvard.edu/dataset.xhtml?persistentId=doi:10
 Link: https://www.kaggle.com/datasets/arnabbiswas1/microsoft-azure-predictive-maintenance <br>
 Synthetic data from 100 machines over one year. Hourly readings from 4 sensors (voltage, rotation, pressure, vibration). Includes maintenance logs, error codes, and 761 component failures across 5 failure types. <br>
 License: Unknown
+
+## Weather Data 
+### ERA5 Reanalysis Dataset
+Link: https://cds.climate.copernicus.eu/cdsapp#!/dataset/reanalysis-era5-single-levels <br>
+Global hourly weather and climate data from 1940–present. Provides hundreds of variables including temperature, pressure, humidity, wind speed and direction, precipitation, radiation, and sea-surface conditions at surface and multiple pressure levels. Data can be extracted for any location worldwide or regional/global grids. <br>
+License: CC BY 4.0
+
+### Open-Meteo Historical and Forecast Weather
+Link: https://open-meteo.com <br>
+Global historical and forecast weather data, with hourly and daily resolution. Variables include temperature, precipitation, wind speed/direction, humidity, cloud cover, and solar radiation. Data can be extracted for any location worldwide, or for small regional bounding boxes.  <br>
+License: CC BY 4.0
