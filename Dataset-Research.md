@@ -2,25 +2,32 @@
 ### 3W Dataset (Petrobras Oil Wells)
 Link: https://github.com/ricardovvargas/3w_dataset
 Real oil well data from Petrobras offshore operations. Contains 1,984 instances with 8 key variables (pressure, temperature, flow rates). Includes normal operations plus 8 types of faults across 21 scenarios. Data in CSV format.
+License: MIT 
 
 ## Energy Sector and Renewable Generation
 ### Kelmarsh Wind Farm SCADA Data
 Link: https://zenodo.org/record/5841834
 Real wind farm data from 6 turbines over 5.5 years (2016-2021). Sampled every 10 minutes with 40+ variables including wind conditions, power output, temperatures, rotor speed, and equipment status. Includes event logs.
+License: CC BY 4.0
 ### PSML (Power System Machine Learning) Dataset
 Link: https://zenodo.org/record/5130612
 Massive power grid dataset combining slow (minute-level) and fast (240 Hz) data. Covers 66 U.S. zones with 91 grid measurements plus 12 weather variables per zone. Includes 1000+ disturbance scenarios. Simulated but (allegedly) highly realistic.
+License: CC BY 4.0
 ### Open Power System Data (OPSD) Time Series
 Link: https://data.open-power-system-data.org/time_series/
 European electricity data updated regularly from 2015 onwards. Covers 35+ countries with 15-minute to hourly intervals. Includes 200+ time series: load, solar/wind generation, prices, and cross-border flows. Includes both actual values and forecasts.
+License: CC BY 4.0
 ### Wind Turbine CARE Dataset
 Link: https://zenodo.org/records/10958775
 Large-scale wind turbine data from 36 turbines across three farms (Portugal and Germany) with 89 years total. Features vary by farm: 86, 257, or 957 variables at 10-minute intervals. Includes 44 fault cases and 51 normal operation cases.
+License: CC BY 4.0
 
 ## Chemical and Manufacturing Process Monitoring
 ### Tennessee Eastman Process (TEP)
 Link: https://www.kaggle.com/datasets/averkij/tennessee-eastman-process-simulation-dataset
 Simulated chemical plant data with 52 variables sampled every 3 minutes. Includes reactor, condenser, separator, compressor, and stripper operations. Datasets cover 25-48 hours with 21 different fault types plus normal operation.
+License: Unknown
 ### Microsoft Azure Predictive Maintenance Dataset
 Link: https://www.kaggle.com/datasets/arnabbiswas1/microsoft-azure-predictive-maintenance
 Synthetic data from 100 machines over one year. Hourly readings from 4 sensors (voltage, rotation, pressure, vibration). Includes maintenance logs, error codes, and 761 component failures across 5 failure types.
+License: Unknown
