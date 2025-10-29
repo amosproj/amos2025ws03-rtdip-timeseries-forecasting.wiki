@@ -30,7 +30,7 @@ License: Custom (https://dataverse.harvard.edu/dataset.xhtml?persistentId=doi:10
 ### Microsoft Azure Predictive Maintenance Dataset
 Link: https://www.kaggle.com/datasets/arnabbiswas1/microsoft-azure-predictive-maintenance <br>
 Synthetic data from 100 machines over one year. Hourly readings from 4 sensors (voltage, rotation, pressure, vibration). Includes maintenance logs, error codes, and 761 component failures across 5 failure types. <br>
-License: Unknown
+License: CC BY 4.0
 
 ## Weather Data 
 ### ERA5 Reanalysis Dataset
