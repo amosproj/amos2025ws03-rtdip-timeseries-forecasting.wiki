@@ -149,9 +149,9 @@ Most models require **stationary** data (constant mean, variance over time). Non
 
 | Metric | Use Case | Interpretation |
 |--------|----------|----------------|
-| **MAE** | General purpose | Average error in original units |
-| **RMSE** | Large errors costly | Penalizes big mistakes |
-| **MASE** | **Recommended** | <1.0 = beats naive forecast |
+| **MAE (Mean Absolute Error)** | General purpose | Average error in original units |
+| **RMSE (Root Mean Squared Error)** | Large errors costly | Penalizes big mistakes |
+| **MASE (Mean Absolute Scaled Error)** | **Recommended** | <1.0 = beats naive forecast |
 
 ```python
 # MASE Calculation
