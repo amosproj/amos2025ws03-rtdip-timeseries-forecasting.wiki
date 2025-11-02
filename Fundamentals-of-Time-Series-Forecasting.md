@@ -1,4 +1,3 @@
-# Fundamentals of Time Series Forecasting
 
 ## 1. Introduction to Time Series
 
