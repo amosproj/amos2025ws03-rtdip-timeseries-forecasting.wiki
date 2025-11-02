@@ -42,3 +42,16 @@ License: CC BY 4.0
 Link: https://open-meteo.com <br>
 Global historical and forecast weather data, with hourly and daily resolution. Variables include temperature, precipitation, wind speed/direction, humidity, cloud cover, and solar radiation. Data can be extracted for any location worldwide, or for small regional bounding boxes.  <br>
 License: CC BY 4.0
+
+
+## Energy & Markets
+### EIA Open Data (U.S. Energy Information Administration)
+Link: https://www.eia.gov/opendata/ <br>
+Large catalog of U.S. energy time series via API and bulk files: electricity load/generation & fuel mix, petroleum, natural gas, prices, plant-level stats. Free API key for API access (bulk download doesn’t require a key). Great for grid-scale demand/generation baselines, as well as feature engineering.  <br>
+License: Public domain (U.S. Government data) — reuse allowed with attribution per EIA “Copyrights & Reuse.” (https://www.eia.gov/about/copyrights_reuse.php)
+
+## Weather Data
+### NOAA Integrated Surface Database (ISD)
+Link: https://www.ncei.noaa.gov/products/land-based-station/integrated-surface-database (AWS mirror: s3://noaa-isd-pds) <br>
+Global hourly & synoptic station observations from 35k+ stations (many back to 1901): temperature, wind, pressure, precipitation, cloud data, etc. Actively updated and ideal as exogenous regressors complementary to reanalysis (e.g., ERA5).  ￼<br>
+License: Open to the public; attribution requested; no endorsement implied (per NOAA Open Data dissemination on AWS). https://registry.opendata.aws/noaa-isd/ ￼
