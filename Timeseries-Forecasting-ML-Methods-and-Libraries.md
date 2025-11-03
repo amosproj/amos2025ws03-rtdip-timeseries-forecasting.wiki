@@ -32,3 +32,25 @@ These features can then be used to train a machine learning model. Forecasting b
 
 <img width="3115" alt="Bild5" src="https://github.com/user-attachments/assets/6e031cc9-b20f-41be-b3e8-addfa09bb2fe" />
 
+# Machine Learning and Preprocessing Libraries
+
+* [mambapy](https://pypi.org/project/mambapy/)
+     * Implements the Mamba architecture, a modern Selective State Space Model (SSM) that combines the efficiency of RNNs with the long-range context modeling of Transformers — but with linear time and memory scaling.
+     * Ideal for long time series forecasting, classification, and sequential anomaly detection, especially in high-frequency or multivariate data (e.g., sensors, finance, healthcare).
+     * Offers efficient GPU/TPU support, sequence-to-sequence training, and can handle streaming or continuous inputs — making it a strong alternative to Transformer-based forecasting models.
+
+* [Autogluon](https://auto.gluon.ai/stable/index.html)
+     * An AutoML framework that automates model selection, hyperparameter tuning, and ensembling for tabular and time series data
+     * Provides a high-level time series forecasting API supporting models like DeepAR, Temporal Fusion Transformer, and classical ML methods with minimal coding effort
+     * [AutoGluon Time Series Tutorial](https://auto.gluon.ai/stable/tutorials/timeseries/forecasting-quick-start.html)
+
+* [skforecast](https://skforecast.org/0.18.0/)
+     * A scikit-learn–compatible library for time series forecasting with regression models (e.g., RandomForest, XGBoost, LightGBM)
+     * Supports recursive, direct, and multi-step forecasting, and easily incorporates exogenous features (exog variables)
+     * [skforecast tutorial code](https://skforecast.org/0.18.0/quick-start/quick-start-skforecast)
+
+* [tsfresh](https://tsfresh.readthedocs.io/en/latest/)
+     * A library for automated feature extraction from time series, generating hundreds of interpretable statistical, temporal, and frequency-based features
+     * Commonly used for time series classification, regression, or anomaly detection as part of feature engineering pipelines with classical ML models.
+
+
