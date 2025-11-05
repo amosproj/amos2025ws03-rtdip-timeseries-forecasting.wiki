@@ -29,7 +29,6 @@ Oil refinery sensor data exhibits cyclic patterns (shift changes, production cyc
 - Scales poorly - Needs separate model per tag (7,759 models = impractical)
 - Limited to univariate - Cannot easily incorporate Status or other features
 
-
 # Model: XGBoost (eXtreme Gradient Boosting)
 ### Key Concept:
 Ensemble machine learning model using gradient boosting. Builds multiple decision trees sequentially, where each tree corrects errors from previous trees. Trees are trained on engineered features like lag values, rolling statistics, and temporal patterns.
@@ -51,6 +50,23 @@ Refinery sensor data is multivariate (TagName, Status, EventTime) with complex n
 - Hyperparameter tuning - Many parameters to optimize (learning rate, tree depth, etc.)
 - Prone to overfitting - Needs careful validation to avoid memorizing training data
 
+# Model: LightGBM
+
+### Keyconcept: Basically the same as XGBoost.
+
+### Pros  
+- **Very high training speed and scalability**
+- **Memory-efficient and designed for large/high-dimensional/tabular data** 
+ 
+### Cons  
+- **Does *not* inherently model temporal/sequence** structure—requires supervised reformulation (lags, rolling features) when used for time-series forecasting.  
+- **Leaf-wise tree-growth can lead to overfitting**, especially on small or noisy datasets.
+- **Many hyperparameters and careful feature-engineering are required**; otherwise performance may degrade or model may become unstable.
+
+#### Key References  
+- Guolin Ke et al., “LightGBM: A Highly Efficient Gradient Boosting Decision Tree.” *NeurIPS 2017*.  
+- [Neptune.ai, “XGBoost vs LightGBM: How Are They Different”](https://neptune.ai/blog/xgboost-vs-lightgbm)
+- [Medium article, “Exploring the Capabilities of LightGBM: From Theory to Practice”.](https://medium.com/@anishnama20/exploring-the-capabilities-of-lightgbm-from-theory-to-practice-a9ae789c46cd)
 
 # Model: Prophet (Facebook)
 ### Key Concept:
@@ -98,3 +114,28 @@ Output Gate (oₜ): Controls what part of cell state to output
 ### Disadvantages:
 - Requires large datasets - Needs 10K+ samples to perform well- Less accurate for complex patterns - Additive model may miss intricate non-linear relationships
 - Computationally expensive - Training takes 20-30+ minutes on GPU
+
+# Model: Simple exponential smoothing (SES)
+
+### Keyconcept:
+The forecast is an **exponentially weighted average** of past values — recent data get higher weights that decay over time.
+
+**Formula:**
+
+$$
+\hat{y}_{t+1\mid t} = \alpha\, y_t + (1-\alpha)\,\hat{y}_{t\mid t-1},\quad 0 \le \alpha \le 1
+$$
+
+where **α** is the smoothing parameter controlling how fast older observations lose influence.
+
+### Advantages:
+  - Simple and fast: Only one parameter (α); easy to implement.
+  - Adaptive: Recent observations receive higher weights → quickly reacts to changes.
+  - Noise smoothing: Reduces random fluctuations, produces smoother forecasts.
+  - Low computational cost: Recursive calculation, efficient for online or real-time data.
+
+### Disadvantages:
+  - No trend or seasonality: Not suitable for data with systematic patterns (growth or seasonal effects).
+  - Flat long-term forecasts: All future values are equal → unrealistic when the level changes over time.
+
+Reference: [Hyndman, Rob J., and George Athanasopoulos. Forecasting: principles and practice. OTexts, 2018.](https://otexts.com/fpp2/ses.html)
