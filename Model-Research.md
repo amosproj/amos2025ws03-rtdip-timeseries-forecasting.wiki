@@ -1,33 +1,33 @@
-Model: 
-Key Concept:
-Advantages:
+## # Model: 
+# Key Concept:
+# Advantages:
 - 
 - 
 - 
-Disadvantages:
-- 
-- 
-- 
-
-Model: 
-Key Concept:
-Advantages:
-- 
-- 
-- 
-Disadvantages:
+# Disadvantages:
 - 
 - 
 - 
 
+## Model: 
+# Key Concept:
+# Advantages:
+- 
+- 
+- 
+# Disadvantages:
+- 
+- 
+- 
 
-Model: 
-Key Concept:
-Advantages:
+
+## Model: 
+# Key Concept:
+# Advantages:
 - 
 - 
 - 
-Disadvantages:
+# Disadvantages:
 - 
 - 
 - 
