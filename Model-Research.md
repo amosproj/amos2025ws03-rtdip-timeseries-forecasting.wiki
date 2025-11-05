@@ -1,4 +1,4 @@
-# Model: 
+# Model: ARIMA (Autoregressive Integrated Moving Average)
 ### Key Concept: 
 classical statistical model for time series forecasting that combines three components:
 
