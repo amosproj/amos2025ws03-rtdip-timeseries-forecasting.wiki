@@ -78,3 +78,23 @@ Refinery operations have strong daily/weekly seasonality (shift patterns, mainte
 - Slower inference - Training time increases with number of tags
 - Limited feature incorporation - Difficult to use Status or other categorical variables effectively
 - Assumes stationarity - May struggle with non-stationary data (trends, breaks)
+
+# Model: LSTM (Long Short-Term Memory)
+### Key Concept:
+specialized Recurrent Neural Network (RNN) designed to learn long-term dependencies in sequential data.
+Architecture Components:
+
+Memory Cell (Cₜ): Maintains cell state carrying information through time
+Forget Gate (fₜ): Decides what information to discard from previous cell state
+Input Gate (iₜ): Determines what new information to store in cell state
+Output Gate (oₜ): Controls what part of cell state to output
+
+### Advantages:
+- Captures long-term dependencies - Solves vanishing gradient problem of vanilla RNNs- Robust to missing data - Handles gaps in sensor readings gracefully
+- Handles non-linear patterns - Can model complex relationships
+- Works with variable-length sequences - Flexible input sizes- Easy to use - Few hyperparameters, works well with defaults
+- Multivariate forecasting - Can process multiple time series simultaneously
+
+### Disadvantages:
+- Requires large datasets - Needs 10K+ samples to perform well- Less accurate for complex patterns - Additive model may miss intricate non-linear relationships
+- Computationally expensive - Training takes 20-30+ minutes on GPU
