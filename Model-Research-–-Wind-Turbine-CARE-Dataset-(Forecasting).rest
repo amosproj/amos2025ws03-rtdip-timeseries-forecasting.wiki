@@ -1,0 +1,141 @@
+Wind Turbine CARE — Forecasting Models
+
+
+1) What we’re forecasting
+	•	Dataset: Wind Turbine CARE (36 turbines, 3 wind farms in Portugal & Germany, every 10 minutes).
+	•	What we want to predict: mainly Active Power (how much electricity a turbine/farm will produce).
+	•	Why this matters: better scheduling, safer operation, and more accurate planning for the next minutes, hours, and day ahead.
+
+⸻
+
+2) What drives wind power (intuition)
+	•	Wind speed and wind direction are the biggest drivers.
+	•	The turbine’s state also matters: blade pitch, yaw (direction the turbine faces), rotor speed, temperatures, and alarms.
+	•	Power has natural daily and weekly patterns (day/night, weekday/weekend).
+
+Our models should combine recent history (the last few hours) with what the turbine is doing right now and weather signals.
+
+⸻
+
+3) The short answer (what we will build first)
+	1.	Primary model: 
+
+	•	LightGBM (a fast, tree-based method) trained once for all turbines together.
+	•	Think of it as a smart pattern-finder that learns “when wind is like this and the turbine is in this state, power is usually that.”
+	•	We will also make it probabilistic (give P50, P10, P90 → typical value and an uncertainty band).
+
+	2.	Short-term upgrade (≤ 6 hours): 
+
+	•	TCN (Temporal Convolutional Network), a deep-learning model that is very good at reading patterns in recent history.
+
+	3.	Day-ahead (farm level):
+
+	•	PatchTST/N-BEATS (univariate long-horizon models), or
+	•	TFT (Temporal Fusion Transformer) when we want to use many inputs (weather + turbine state) and keep uncertainty bands.
+
+	4.	We’ll always compare against very simple baselines (e.g., “repeat yesterday at the same time”). If our model isn’t better than that, we’ll fix it.
+
+⸻
+
+4) How to read the model cards below
+
+Each model has:
+	•	What it is (in one line)
+	•	Why it fits our wind data
+	•	Best use (when we’ll pick it)
+	•	Strengths and Limitations
+
+4.1 LightGBM (our starting point)
+	•	What it is: A fast “many small trees” model that learns rules like if wind is high and yaw error is small, power is high.
+	•	Why it fits: Handles lots of signals (this dataset has 86/257/957 variables), missing values, and non-linear relations (the S-shaped wind→power curve).
+	•	Best use: Short-term forecasts (next minutes to a few hours) for each turbine and for farms.
+	•	Strengths: Accurate, quick to train, explains which inputs mattered. Can output P10/P50/P90 uncertainty bands.
+	•	Limitations: Not a “sequence” model by design; for long horizons we need simple strategies (predict step-by-step or one model per step).
+
+4.2 TCN (Temporal Convolutional Network)
+	•	What it is: A deep-learning model that “slides” over recent time and spots patterns.
+	•	Why it fits: Very good for short-term power where the recent few hours tell us a lot.
+	•	Best use: Upgrade over LightGBM when we need extra accuracy for the next ≤ 6 hours.
+	•	Strengths: Fast to train, stable, learns long history.
+	•	Limitations: Needs careful window sizing; more compute than LightGBM.
+
+4.3 SARIMAX (classic statistics with external inputs)
+	•	What it is: A classic time-series model that uses autocorrelation and can include extra signals (wind, yaw error).
+	•	Why it fits: Good for per-turbine short-term behavior with a few important inputs.
+	•	Best use: Clear, interpretable pilot models; sanity check versus ML/DL.
+	•	Strengths: Interpretable, solid for short horizons.
+	•	Limitations: One model per turbine; tuning gets heavy for 36+ turbines and many signals.
+
+4.4 PatchTST / N-BEATS (long-horizon univariate)
+	•	What they are: Modern deep models that are strong when we forecast a single series (e.g., farm power) far into the future.
+	•	Why they fit: Useful for day-ahead after we aggregate to hourly.
+	•	Best use: Day-ahead farm-level forecasts when we want a strong univariate baseline.
+	•	Strengths: State-of-the-art accuracy for long horizons.
+	•	Limitations: No external inputs in the basic form (can’t directly use weather unless we extend the setup).
+
+4.5 TFT (Temporal Fusion Transformer)
+	•	What it is: A powerful attention-based model that mixes static info (farm/turbine), time-varying inputs (SCADA + weather), and gives quantile outputs.
+	•	Why it fits: When we have many inputs and need uncertainty bands for multi-step forecasts.
+	•	Best use: Day-ahead forecasting with weather forecasts.
+	•	Strengths: Handles many inputs; gives P10/P50/P90; offers some interpretability.
+	•	Limitations: Heavier to train; overkill for small experiments.
+
+4.6 Hybrid “Power-Curve + Residuals”
+	•	What it is: First learn a physics-aware curve (wind speed → expected power), then forecast the gap (residual) with a simple model.
+	•	Why it fits: Wind power follows a known S-shape; this approach is robust when operating modes change.
+	•	Best use: When we want interpretability and stability across changing regimes (e.g., curtailment).
+	•	Strengths: Uses domain knowledge; easy to explain to stakeholders.
+	•	Limitations: Two-stage pipeline; needs air-density correction for best results.
+
+⸻
+
+5) How we’ll evaluate success (non-technical)
+	•	MAE — average error in original units (e.g., kW). Lower is better.
+	•	RMSE — like MAE but punishes big mistakes more. Lower is better.
+	•	sMAPE — error shown as a percentage, so different turbines are comparable. Lower is better.
+	•	MASE — compares us to a simple baseline; below 1.0 means we beat the baseline.
+	•	Coverage of P10/P90 — for probabilistic models: do ~80–90% of real values fall inside our band? (They should.)
+
+⸻
+
+6) How this fits our RTDIP pipeline (one slide version)
+	1.	Read & clean data (10-min UTC, remove obvious faults for “normal-ops” models)
+	2.	Build features (recent lags, rolling averages, wind direction as sin/cos, turbine state, IDs, optional weather)
+	3.	Train model (LightGBM first; then TCN/TFT for upgrades)
+	4.	Write forecasts to Delta with P50/P10/P90 and metadata (model name, version, training dates)
+	5.	Report metrics and plots
+
+⸻
+
+7) Simple “when to use what” guide
+	•	Need something that works this week and is easy to iterate? → LightGBM
+	•	Need the best short-term accuracy (next few hours)? → try TCN
+	•	Need day-ahead for the whole farm (with weather)? → TFT (multivariate) or PatchTST/N-BEATS (univariate)
+	•	Want explainable physics and robust behavior? → Power-curve + residuals
+
+⸻
+
+8) Notes & assumptions
+	•	Keep everything in UTC and handle daylight-saving time carefully.
+	•	Train a single global model where possible (one model across all turbines) to simplify operations and improve learning.
+	•	CARE dataset is CC BY 4.0 — we will attribute the dataset when we show plots or publish metrics.
+
+⸻
+
+Appendix (for developers)
+
+Features to start with:
+	•	Lags: last 1…36 steps (up to 6 hours) of ActivePower
+	•	Rolling stats: mean & std over 1h, 3h, 12h
+	•	Weather/physics: wind speed & gust, wind direction sin/cos, temperature, pressure (→ air density), humidity
+	•	Turbine state: rotor/gen speed, blade pitch, yaw error, nacelle/gearbox temps, alarms
+	•	Static IDs: farm_id, turbine_id (categorical/embedding)
+
+Validation: time-based rolling windows (no shuffling).
+Reporting: MAE, RMSE, sMAPE, MASE (+ pinball loss for quantiles).
+Baselines: naïve and seasonal-naïve (daily & weekly).
+
+⸻
+
+Bottom line:
+Start with Global Quantile-LightGBM (strong, fast, easy to explain), then add TCN for short-term accuracy and TFT/PatchTST for day-ahead. This plan balances business value, clarity, and engineering effort.
