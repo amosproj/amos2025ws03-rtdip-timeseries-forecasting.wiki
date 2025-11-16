@@ -45,3 +45,7 @@ License: CC BY 4.0
 License: Public domain (U.S. Government data) — reuse allowed with attribution per EIA “Copyrights & Reuse.” (https://www.eia.gov/about/copyrights_reuse.php)
 
    - May be too big, we might only use a subset of this dataset
+
+The main reason we chose these two datasets was that the industry partner was already familiar with them and had recommended them.
+
+# Error measurement metrics procedure
