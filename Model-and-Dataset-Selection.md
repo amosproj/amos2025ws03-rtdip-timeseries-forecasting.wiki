@@ -46,6 +46,69 @@ License: Public domain (U.S. Government data) — reuse allowed with attribution
 
    - May be too big, we might only use a subset of this dataset
 
-The main reason we chose these two datasets was that the industry partner was already familiar with them and had recommended them.
+We chose these datasets because they are time series data from the energy sector, similar to the dataset from our industry partner. The fact that our industry partner is also familiar with and recommended both of these datasets was another important factor in our decision.
 
 # Error measurement metrics procedure
+
+
+### 1. **MAE (Mean Absolute Error)**
+MAE measures the average absolute error between predicted and actual values.
+
+**Formula:**
+$`
+MAE = \frac{1}{n} \sum_{i=1}^{n} |y_i - \hat{y}_i|
+`$
+
+---
+
+### 2. **RMSE (Root Mean Squared Error)**
+RMSE measures the square root of the average squared error and gives more weight to larger errors.
+
+**Formula:**
+$`
+RMSE = \sqrt{\frac{1}{n} \sum_{i=1}^{n} (y_i - \hat{y}_i)^2}
+`$
+
+---
+
+### 3. **MAPE (Mean Absolute Percentage Error)**
+MAPE measures the average percentage error and gives accuracy in terms of percentage.
+
+**Formula:**
+$`
+MAPE = \frac{1}{n} \sum_{i=1}^{n} \left| \frac{y_i - \hat{y}_i}{y_i} \right| \times 100
+`$
+
+---
+
+### 4. **MASE (Mean Absolute Scaled Error)**
+MASE normalizes the error and compares it against a simple benchmark forecast.
+
+**Formula:**
+$`
+MASE = \frac{1}{n} \sum_{i=1}^{n} \left| \frac{y_i - \hat{y}_i}{\frac{1}{n-1} \sum_{i=2}^{n} |y_i - y_{i-1}|} \right|
+`$
+
+---
+
+### 5. **SMAPE (Symmetric Mean Absolute Percentage Error)**
+SMAPE is a symmetric version of MAPE, treating errors in both directions equally.
+
+**Formula:**
+$`
+SMAPE = \frac{1}{n} \sum_{i=1}^{n} \frac{|y_i - \hat{y}_i|}{\frac{|y_i| + |\hat{y}_i|}{2}} \times 100
+`$
+---
+
+
+
+These metrics are essential in time series forecasting because they help quantify the accuracy of predictions, which is crucial for evaluating forecasting models. 
+
+- **MAE** and **RMSE** are helpful for understanding the magnitude of errors, with RMSE being more sensitive to large deviations.
+- **MAPE** is useful for expressing error as a percentage, which can be more interpretable, especially for comparing models across different time series.
+- **MASE** provides a normalized error metric that helps in comparing models across time series with different scales.
+- **SMAPE** addresses the issues of MAPE by ensuring symmetry and handling extreme values more fairly.
+
+Each metric provides different insights into the performance of the forecasting model, allowing for more informed decisions when choosing or improving models.
+
+Each developer may also use other metrics, but we must all use these metrics to obtain comparable results.
