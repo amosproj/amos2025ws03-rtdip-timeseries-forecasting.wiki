@@ -3,7 +3,7 @@
 ## Overview
 Preprocessing pipeline for EIA refinery yield data (2006+) to prepare for forecasting models. 
 
-**⚠️ Important Note**: This dataset is **not well-suited for traditional time series forecasting** methods (LSTM, ARIMA) due to severe data limitations.
+**Important Note**: This dataset is **not well-suited for traditional time series forecasting** methods (LSTM, ARIMA) due to severe data limitations.
 
 ## Quick Start
 - Data automatically loaded from: `amos_team_resources/eia/exploration/data/raw/v2_petroleum_pnp_refp2_data_*/merged.json`
