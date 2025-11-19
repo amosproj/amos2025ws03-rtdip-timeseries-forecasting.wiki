@@ -32,9 +32,7 @@ Preprocessing pipeline for EIA refinery yield data (2006+) to prepare for foreca
 - **Rolling windows**: Need consecutive data → not available
 
 ### 4. **Potential Workarounds (Not Implemented)**
-- **Aggregate to duoarea only** (not duoarea × product): Fixes sparse product issue but still has 8-month gap problem
-- **Use only Dec → Dec predictions**: Only predict December using previous Decembers (very limited use case)
-- **LSTM with gaps**: Not feasible - LSTMs need continuous sequences
+- **Aggregate to duoarea only** (not duoarea × product): Fixes sparse product issue but still has 8-month gap problem. Also reduces data to ~1000 rows.
 
 ### Decision Made:
 **No lag/rolling features → Use boosting models with categorical features + time only**
