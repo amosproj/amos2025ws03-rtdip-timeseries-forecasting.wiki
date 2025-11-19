@@ -1,7 +1,7 @@
 # EIA Refinery Yield Data Preprocessing
 
 ## Overview
-Preprocessing pipeline for EIA refinery yield data (2006+) to prepare time series data for machine learning models (XGBoost, Random Forest, LSTM).
+Preprocessing pipeline for EIA refinery yield data (2006+) to prepare time series data for machine learning models.
 
 **⚠️ Important Note**: This dataset has significant limitations for traditional time series forecasting due to sparse temporal coverage and inconsistent product reporting.
 
