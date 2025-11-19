@@ -28,7 +28,7 @@ Preprocessing pipeline for EIA refinery yield data (2006+) to prepare for foreca
 
 ### 3. **Lag & Rolling Features Don't Work**
 - **lag_1 to lag_8**: Mostly NaN (Sep has no Aug data, Oct has no Sep-1 month ago due to gap pattern)
-- **lag_12**: Would work BUT creates 30-40% NaN due to sparse products
+- **lag_12**: Would work BUT creates huge number of NaN`s due to sparse products
 - **Rolling windows**: Need consecutive data → not available
 
 ### 4. **Potential Workarounds (Not Implemented)**
@@ -197,5 +197,5 @@ All preprocessing functions designed for potential RTDIP integration:
 - **Units**: MBBL (thousand barrels per month)
 - **Negative values**: Kept (represent net consumption)
 - **NUS excluded**: National aggregate excluded to prevent data leakage
-- **No lag/rolling features**: Would create 20-40% NaN
+- **No lag/rolling features**: Would create huge number of NaN`s
 - **Model type**: Optimized for boosting, NOT for LSTM
