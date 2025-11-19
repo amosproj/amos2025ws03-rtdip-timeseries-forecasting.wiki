@@ -21,7 +21,6 @@ Preprocessing pipeline for EIA refinery yield data (2006+) to prepare time serie
 2. **Sparse Product Coverage**: Not all products produced in all areas/months
    - Creates excessive NaN values when adding lag_12 (year-over-year) at product level
    - Product availability inconsistent across years
-   - ~943 missing values (2.05%) in target variable
 
 3. **Lag/Rolling Features Don't Work**:
    - lag_1, lag_2, lag_3: Mostly NaN due to gaps
