@@ -84,8 +84,8 @@ Preprocessing pipeline for EIA refinery yield data (2006+) to prepare for foreca
 - `add_cyclical_month_encoding()` - Adds month_sin, month_cos
 
 **NOT added** (would create too many NaN):
-- ❌ lag_1, lag_2, lag_3, lag_6, lag_12
-- ❌ rolling_mean, rolling_std, etc.
+- lag_1, lag_2, lag_3, lag_6, lag_12
+- rolling_mean, rolling_std, etc.
 
 ### 5. Categorical Encoding
 
@@ -134,14 +134,14 @@ Comprehensive checks using `validate_eia_data_quality()`:
 
 Since there are **no lag/rolling features**, models learn from:
 
-### ✅ What Boosting Models CAN Learn:
+### What Boosting Models CAN Learn:
 1. **Seasonal patterns**: December typically higher production than September
 2. **Area patterns**: R30 (Gulf Coast) produces more than R40 (Rocky Mountain)
 3. **Product patterns**: Some products consistently high/low
 4. **Categorical interactions**: R30 + EPJKC in December → typical range
 5. **Long-term trends**: Production increasing/decreasing over years
 
-### ❌ What Models CANNOT Learn:
+### What Models CANNOT Learn:
 1. Recent momentum (no lag_1, lag_2)
 2. Year-over-year growth (no lag_12)
 3. Within-season trends (no rolling windows)
