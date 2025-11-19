@@ -1,36 +1,43 @@
 # EIA Refinery Yield Data Preprocessing
 
 ## Overview
-Preprocessing pipeline for EIA refinery yield data (2006+) to prepare time series data for machine learning models.
+Preprocessing pipeline for EIA refinery yield data (2006+) to prepare for forecasting models. 
 
-**⚠️ Important Note**: This dataset has significant limitations for traditional time series forecasting due to sparse temporal coverage and inconsistent product reporting.
+**⚠️ Important Note**: This dataset is **not well-suited for traditional time series forecasting** methods (LSTM, ARIMA) due to severe data limitations.
 
 ## Quick Start
 - Data automatically loaded from: `amos_team_resources/eia/exploration/data/raw/v2_petroleum_pnp_refp2_data_*/merged.json`
 - Run all cells sequentially
-- Output saved to: `amos_team_resources/eia/preprocessing/data/`
+- Output: `amos_team_resources/eia/preprocessing/data/processed_refinery_yield.csv`
 
-## Dataset Limitations for Forecasting
+---
 
-### Why This Data Is Challenging:
-1. **Discontinuous Time Series**: Data only available for Sep-Dec each year (4 months), with 8-month gaps between reporting periods
-   - Makes lag features unreliable (lag_1 from December → September = 8-month gap)
-   - Rolling statistics require consecutive data points
-   - LSTM models expect continuous sequences
+## Why This Data Is NOT Suitable for Traditional Time Series Forecasting
 
-2. **Sparse Product Coverage**: Not all products produced in all areas/months
-   - Creates excessive NaN values when adding lag_12 (year-over-year) at product level
-   - Product availability inconsistent across years
+### 1. **Discontinuous Time Series**
+- Data only available for **Sep-Dec each year** (4 months)
+- **8-month gaps** between December and September
+- Traditional lag features (lag_1, lag_2, lag_3) are mostly NaN due to gaps
+- LSTM expects continuous sequences → fails with these gaps
 
-3. **Lag/Rolling Features Don't Work**:
-   - lag_1, lag_2, lag_3: Mostly NaN due to gaps
-   - lag_12: Useful for year-over-year but creates NaN for sparse products
-   - Rolling windows: Insufficient consecutive data
+### 2. **Sparse Product Coverage**
+- Not all products produced in all duoareas/months
+- Many duoarea × product combinations have inconsistent reporting
+- Adding lag_12 (year-over-year) creates **excessive NaN** at product-level granularity
+- Example: Product EPPMF appears in only 1-2 months in some areas
 
-### Potential Solutions:
-- **Aggregate to area level** (duoarea only, not product-level) → Eliminates sparse product issue but still has gap problem
-- **Use categorical features only** (no lag/rolling) → What this notebook does
-- **Predict only specific months** (e.g., December) using previous Decembers
+### 3. **Lag & Rolling Features Don't Work**
+- **lag_1 to lag_8**: Mostly NaN (Sep has no Aug data, Oct has no Sep-1 month ago due to gap pattern)
+- **lag_12**: Would work BUT creates 30-40% NaN due to sparse products
+- **Rolling windows**: Need consecutive data → not available
+
+### 4. **Potential Workarounds (Not Implemented)**
+- **Aggregate to duoarea only** (not duoarea × product): Fixes sparse product issue but still has 8-month gap problem
+- **Use only Dec → Dec predictions**: Only predict December using previous Decembers (very limited use case)
+- **LSTM with gaps**: Not feasible - LSTMs need continuous sequences
+
+### Decision Made:
+**No lag/rolling features → Use boosting models with categorical features + time only**
 
 ---
 
@@ -39,132 +46,132 @@ Preprocessing pipeline for EIA refinery yield data (2006+) to prepare time serie
 ### 1. Data Loading & Type Conversion
 - Loads JSON data from most recent EIA extraction
 - Converts `period` to datetime
-- Converts `value` to numeric (production in MBBL)
+- Converts `value` to numeric (production in MBBL - thousand barrels)
 - **Result**: 100,000 raw records
 
 ### 2. Data Quality Investigation
 **Explores**:
-- Temporal coverage patterns (which months have data)
-- Product completeness (how consistently products are reported)
+- Temporal coverage (which months have data)
+- Product completeness per duoarea
 - Value distribution and outliers
-- Negative values (legitimate net consumption, kept)
-- NUS aggregate verification (NUS = sum of PADDs R10-R50)
+- Negative values investigation (legitimate net consumption)
+- NUS aggregate verification
 
 **Key findings**:
-- Only Sep-Dec months available (76 months over 19 years)
+- Only Sep-Dec available (76 months over 19 years)
 - 16 duoareas, 56 products
-- Negative values are legitimate (net consumption)
-- NUS is aggregate → excluded to avoid data leakage
+- ~2% missing values in target
+- Negative values are legitimate → kept
+- NUS = sum of PADDs → excluded to prevent data leakage
 
 ### 3. Filtering & Preparation
-**Filters applied**:
-- Units: MBBL only (monthly production)
-- Exclude NUS (National aggregate to prevent leakage)
-- Select essential columns: period, duoarea, product, value
-- Sort chronologically
-
 **Functions used**:
-- `filter_to_mbbl_and_exclude_aggregates()`
-- `select_time_series_columns()`
-- `sort_by_datetime()`
+- `filter_to_mbbl_and_exclude_aggregates()` - Filter to MBBL units, exclude NUS
+- `select_time_series_columns()` - Keep only: period, duoarea, product, value
+- `sort_by_datetime()` - Sort chronologically
 
 **Result**: 45,999 records, 15 duoareas, 56 products
 
-### 4. Feature Engineering
-**Time features** (no lag/rolling due to data sparsity):
-- `year`: 2006-2025 (trend)
-- `month`: 9-12 (seasonality indicator)
-- `month_sin`, `month_cos`: Cyclical encoding for seasonality
+### 4. Feature Engineering (No Lag/Rolling Features!)
+
+**Time features added**:
+- `year`: 2006-2025 (captures long-term trend)
+- `month_sin`, `month_cos`: Cyclical encoding of month (captures seasonality)
+- **Note**: Raw `month` column **dropped** before saving (use cyclical encoding instead)
 
 **Functions used**:
-- `add_calendar_features()`
-- `add_cyclical_month_encoding()`
+- `add_calendar_features()` - Adds year, month
+- `add_cyclical_month_encoding()` - Adds month_sin, month_cos
 
-**Why no lag features**: Would create 18-20% NaN due to gaps and sparse products
+**NOT added** (would create too many NaN):
+- ❌ lag_1, lag_2, lag_3, lag_6, lag_12
+- ❌ rolling_mean, rolling_std, etc.
 
 ### 5. Categorical Encoding
-**One-hot encoding** for categorical features:
+
+**One-hot encoding** applied:
 - `duoarea`: 15 binary columns (duoarea_R10, duoarea_R20, ...)
 - `product`: 56 binary columns (product_EP00, product_EPD0, ...)
+- **Total**: 71 one-hot columns
 
-**Rationale**: One-hot encoding works for both tree models and neural networks with this cardinality (15 + 56 = 71 columns is acceptable with 45k rows)
+**Function used**: `one_hot_encode()`
 
-**Alternative considered**: Binary encoding (10 columns) or label encoding (tree-only)
+**Alternative if memory issues**: Use label encoding instead (2 columns vs 71)
 
 ### 6. Data Type Validation
-Ensures correct types:
 - datetime64[ns]: period
 - float64: value, month_sin, month_cos
-- int32: year, month
-- uint8: one-hot encoded features
+- int32: year
+- bool: one-hot encoded features
 
-### 7. Feature Scaling (Optional)
-Creates scaled version for neural networks:
-- `year_scaled`: MinMax scaled (0-1)
-- `month_sin`, `month_cos`: Already scaled ([-1, 1])
-- One-hot features: Already scaled ([0, 1])
+### 7. Missing Value Handling
+- Only missing values: `value` column (943 rows, 2.05%)
+- **Decision**: Drop rows with missing target
+- **Result**: 45,056 clean rows (lost only 2%)
 
-**Note**: Tree models (XGBoost, Random Forest) don't need scaling
-
-### 8. Missing Value Handling
-- Target variable (`value`): 943 NaN (2.05%)
-- **Decision**: Drop rows with missing target (can't train on unknown values)
-- **Result**: 45,056 clean rows
-
-**Function used**: `remove_missing_target_values()`
-
-### 9. Data Quality Validation
+### 8. Data Quality Validation
 Comprehensive checks using `validate_eia_data_quality()`:
-- Missing values
-- Infinite values
-- Data types
-- Timestamp validity
-- Target distribution
-- Duplicates
-- Memory usage
+- ✓ No missing values
+- ✓ No infinite values
+- ✓ All timestamps valid
+- ✓ No duplicates
+- ✓ Data ready for modeling
 
-### 10. Save Model-Specific Datasets
+### 9. Save Output
+**Single file saved**: `processed_refinery_yield.csv`
+- 45,056 rows × 76 columns
+- ~20 MB
 
-**Two optimized datasets created**:
+**Features**:
+- period, value (target)
+- year, month_sin, month_cos (time features)
+- 15 duoarea one-hot columns
+- 56 product one-hot columns
 
-#### Dataset 1: Tree-Based Models (`refinery_yield_tree.parquet`)
-- **Features**: year, month, one-hot encoded duoarea/product
-- **Use for**: XGBoost, Random Forest, LightGBM, CatBoost
-- **No scaling** (trees work with raw values)
+---
 
-#### Dataset 2: LSTM/Neural Networks (`refinery_yield_lstm.parquet`)
-- **Features**: year_scaled, month_sin, month_cos, one-hot encoded duoarea/product
-- **Use for**: LSTM, GRU, MLP, Linear Models
-- **Scaled features** for better convergence
+## What Models Can Learn (Without Lag Features)
+
+Since there are **no lag/rolling features**, models learn from:
+
+### ✅ What Boosting Models CAN Learn:
+1. **Seasonal patterns**: December typically higher production than September
+2. **Area patterns**: R30 (Gulf Coast) produces more than R40 (Rocky Mountain)
+3. **Product patterns**: Some products consistently high/low
+4. **Categorical interactions**: R30 + EPJKC in December → typical range
+5. **Long-term trends**: Production increasing/decreasing over years
+
+### ❌ What Models CANNOT Learn:
+1. Recent momentum (no lag_1, lag_2)
+2. Year-over-year growth (no lag_12)
+3. Within-season trends (no rolling windows)
+4. Sequential dependencies
+
+### Expected Performance:
+- **Reasonable** accuracy for predicting "typical production" for each area+product+month
+- **Not optimal** - lacks historical context that lag features would provide
+- Better than baseline, but limited by data structure
+
+---
+
+## Recommended Models
+
+### Use: Boosting Models
+- Work well with categorical features
+- Don't require continuous time series
+- Can learn from area×product×month patterns
+
+### Don't Use: LSTM/Sequential Models
+- Requires continuous sequences
+- 8-month gaps break temporal flow
+- Would need complex preprocessing
+- Not worth the effort for this data
 
 ---
 
 ## Output Files
-- `refinery_yield_tree.parquet` - For XGBoost, Random Forest (~45k rows)
-- `refinery_yield_lstm.parquet` - For LSTM, Neural Networks (~45k rows)
+- `processed_refinery_yield.csv` - Final preprocessed dataset (45k rows, 76 cols)
 - `preprocessing_metadata.json` - Dataset documentation
-
----
-
-## Model Expectations
-
-### What Models Can Learn (Without Lag Features):
-- **Seasonal patterns**: December typically produces more than September
-- **Area patterns**: R30 (Gulf Coast) produces more than R40 (Rocky Mountain)
-- **Product patterns**: Some products consistently high/low production
-- **Categorical interactions**: R30 + EPJKC in December has typical production range
-- **Year trends**: Overall production increasing/decreasing over time
-
-### What Models Cannot Learn:
-- Recent momentum (no lag_1, lag_2)
-- Year-over-year growth (no lag_12 at product level)
-- Within-season trends (no rolling windows)
-- Sequential dependencies (gaps prevent this)
-
-### Recommended Approach:
-- Use **XGBoost/LightGBM** with categorical features
-- Model learns "typical production" for each area+product+month combination
-- Performance will be reasonable but not optimal due to lack of historical features
 
 ---
 
@@ -176,17 +183,19 @@ All preprocessing functions designed for potential RTDIP integration:
 - `select_time_series_columns()` - Select essential columns
 - `add_calendar_features()` - Add year, month from datetime
 - `add_cyclical_month_encoding()` - Add sin/cos month encoding
-- `one_hot_encode_categorical_features()` - One-hot encode categoricals
+- `one_hot_encode()` - One-hot encode categorical column
 - `sort_by_datetime()` - Sort by timestamp
 - `validate_eia_data_quality()` - Comprehensive data quality checks
-- `remove_missing_target_values()` - Drop rows with missing targets
+
+**Note**: Lag/rolling functions are defined but **not used** in final output due to data sparsity.
 
 ---
 
 ## Notes
 - **Data period**: 2006-2025
+- **Temporal coverage**: Sep-Dec only (4 months/year)
 - **Units**: MBBL (thousand barrels per month)
 - **Negative values**: Kept (represent net consumption)
 - **NUS excluded**: National aggregate excluded to prevent data leakage
-- **Missing products**: Some duoarea-product combinations sparse/inconsistent
-- **Temporal coverage**: Only Sep-Dec months, 4 months per year
+- **No lag/rolling features**: Would create 20-40% NaN
+- **Model type**: Optimized for boosting, NOT for LSTM
