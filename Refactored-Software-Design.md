@@ -33,12 +33,11 @@ Specialized interface for all machine-learning components. It defines the method
 **PandasDataManipulationInterface**  
 Specialized interface for all Pandas-based preprocessing components. It defines the apply() method used to transform a DataFrame.
 
-**ForecastingModel**  
-Concrete class implementing the MachineLearningInterface. It wraps the AutoGluon time-series model and provides training and prediction.
+**ForecastingModel**
+This is an abstraction layer that groups all forecasting model implementations (for example AutoGluon). It represents the generic forecasting component used in the pipeline, independent of the concrete underlying model class.
 
-**PreProcessStep**  
-Concrete class implementing the PandasDataManipulationInterface. It performs all preprocessing operations required before training.
-
+**PreProcessStep**
+This is an abstraction layer that groups all individual preprocessing steps implemented in the project. It provides a unified preprocessing component, regardless of how many concrete preprocess functions or classes exist internally.
 
 ## General Forecasting Sequence
 
