@@ -1,3 +1,104 @@
+
+# Design Documentation
+
+
+## Architecture
+
+Pipeline architecture processing 214M+ Shell TagMeasurements rows:
+
+```
+Delta Storage → Sources → Monitoring → Data Manipulation → Transformer → Forecasting
+```
+
+## Project Structure
+
+```
+Deliverables/sprint-{01-05}/    # Sprint deliverables
+amos_team_resources/            # Team docs (eia, opsd, scada)
+...
+shell/
+  ├── exploration/              # Data exploration scripts
+  ├── preprocessing/            # Cleaning & transformation
+  ├── training/                 # Model training per dataset
+  └── visualisation/            # Analysis & reporting
+tests/                          # Test suite
+```
+
+## Technology Stack
+
+- **Storage**: Delta Lake (Parquet format)
+- **Processing**: PySpark 3.3-3.5
+- **Quality**: Great Expectations
+- **Forecasting**: statsmodels, pmdarima
+- **ML**: PySpark MLlib
+- **Testing**: pytest
+
+## Components
+
+1. **Delta Storage**: ACID-compliant storage with schema `TagName`, `EventTime`, `Status`, `Value`
+2. **Sources**: Streams from Delta/CSV, bridges PySpark ↔ pandas
+3. **Monitoring**: Validates Status field, filters bad readings
+4. **Data Manipulation**: Handles missing values, outliers, resampling
+5. **Transformer**: Creates lag features, rolling stats, time features
+6. **Forecasting**: ARIMA/SARIMA models with automated tuning
+
+## Design Patterns
+
+```python
+# Pipeline
+class PipelineComponent:
+    def process(self, data): pass
+
+# Strategy (Models)
+class BaseForecaster:
+    def fit(self, train_data): pass
+    def predict(self, horizon): pass
+    def evaluate(self, test_data): pass
+```
+
+## Data Schemas
+
+**Input**: `TagName`, `EventTime`, `Status`, `Value`  
+**Output**: `TagName`, `ForecastTime`, `PredictedValue`, `LowerBound`, `UpperBound`, `ModelType`
+
+## Key Implementation
+
+```python
+# Feature engineering
+class TimeSeriesTransformer:
+    def transform(self, df):
+        window = Window.partitionBy('TagName').orderBy('EventTime')
+        df = df.withColumn('lag_7', F.lag('Value', 7).over(window))
+        df = df.withColumn('rolling_mean_7', F.avg('Value').over(window.rowsBetween(-7, 0)))
+        return df
+
+# Forecasting
+class ARIMAForecaster(BaseForecaster):
+    def fit(self, train_data):
+        if isinstance(train_data, pyspark.sql.DataFrame):
+            train_data = train_data.toPandas().set_index('EventTime')
+        self.model = ARIMA(train_data, order=self.order).fit()
+    
+    def predict(self, horizon):
+        return self.model.forecast(steps=horizon)
+```
+
+## Scaling
+
+- **Local**: 1M rows, PySpark local mode, pandas-ARIMA
+- **Production**: 214M+ rows, Spark cluster, distributed MLlib + pandas-ARIMA
+- **Strategy**: Partition by TagName, pre-compute features
+
+## Testing
+
+- Unit tests: transformers, forecasters, metrics
+- Integration tests: end-to-end pipeline
+- Backtesting on historical splits
+- Performance benchmarks (MAE, RMSE)
+
+
+**Reference**: Sprint 02 architecture documentation
+
 # Build and Deploy Documentation
 
 ## Overview
