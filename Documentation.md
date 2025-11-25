@@ -1,3 +1,96 @@
+# User Documentation
+
+## Overview
+
+This guide explains how to use the RTDIP Forecasting Components developed in the AMOS project for analyzing and forecasting Shell TagMeasurements data.
+
+## Prerequisites
+
+- Dev container built and running (see Build & Deploy Documentation)
+- Micromamba environment activated: `micromamba activate rtdip-sdk`
+- Data fetched from Azure Storage
+
+## Quick Start
+
+### Using Ready-Made Scripts
+
+Currently, the easiest way to use the software is through the provided scripts in `amos_team_resources/shell/`:
+
+**1. Explore the data:**
+```bash
+cd shell/exploration
+python3 explore_data.py
+```
+
+**2. Preprocess data:**
+```bash
+cd shell/preprocessing
+python3 preprocess_shell_data.py
+```
+
+**3. Train models:**
+```bash
+cd shell/training
+python3 train_comparison.py
+```
+
+**4. Generate visualizations:**
+```bash
+cd shell/visualisation
+python3 forecasting_visualization.py
+```
+
+All outputs are automatically saved to `output_images/`
+
+## Basic Workflow
+
+If building custom analysis:
+
+1. **Load Data** - Read parquet files from Azure Storage
+2. **Filter & Clean** - Keep only "Good" status readings, remove nulls
+3. **Select Tags** - Choose specific sensor tags to forecast
+4. **Train Model** - Use ARIMA/SARIMA models with train/test split (80/20)
+5. **Generate Forecasts** - Predict future values with confidence intervals
+6. **Evaluate** - Calculate MAE, RMSE metrics on test data
+
+
+
+## Output Files
+
+Results saved to `output_images/`:
+- Forecast plots (actual vs predicted values)
+- Feature importance charts
+- Performance metrics (MAE, RMSE)
+- Model comparison charts
+
+## Common Issues
+
+**Memory errors:**
+- Increase Spark driver memory: `export SPARK_DRIVER_MEMORY=8g`
+
+**Slow processing:**
+- Use data partitioning for large datasets
+
+**Model convergence:**
+- Use Auto ARIMA for automatic parameter selection
+
+## Structure
+
+```
+shell/
+├── exploration/       # Data exploration scripts
+├── preprocessing/     # Data cleaning scripts
+├── training/         # Model training scripts
+└── visualisation/    # Visualization notebooks
+```
+
+## Testing
+
+Run test suite:
+```bash
+pytest tests/ -v
+```
+
 
 # Design Documentation
 
