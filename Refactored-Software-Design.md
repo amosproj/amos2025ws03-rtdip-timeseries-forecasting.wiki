@@ -54,3 +54,5 @@ Next, the wrapper script calls the ForecastingModel component. It passes the pre
 Finally, the wrapper script calls the Visualization component through visualize(predictions). The visualization component generates plots and returns them to the wrapper script.
 
 The components never call each other directly. All communication is coordinated by the wrapper script. The data flows through the pipeline in the order: DataSource -> PreProcessStep -> ForecastingModel -> Visualization.
+
+*Note: Some steps (eg. loading the data from azure) were not included in the wrapper demo script.*
