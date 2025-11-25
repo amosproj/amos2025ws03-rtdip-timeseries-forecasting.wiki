@@ -4,7 +4,7 @@
 
 ## Architecture
 
-Pipeline architecture processing 214M+ Shell TagMeasurements rows:
+Pipeline architecture processing Shell TagMeasurements rows:
 
 ```
 Delta Storage → Sources → Monitoring → Data Manipulation → Transformer → Forecasting
