@@ -44,7 +44,7 @@ This document tracks all new modules added by our team to the RTDIP SDK core rep
 
 ---
 
-## Forecasting - Deep Learning & AutoML Modules
+## Forecasting
 
 **Location:** `src/sdk/python/rtdip_sdk/pipelines/forecasting/spark/`
 
