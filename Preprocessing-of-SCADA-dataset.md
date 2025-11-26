@@ -4,7 +4,7 @@ This document explains the preprocessing pipeline we used for the open wind farm
 
 ---
 
-## Quick Start (TL;DR)
+## Quick Start
 
 ```bash
 # 1) Activate your Python env
