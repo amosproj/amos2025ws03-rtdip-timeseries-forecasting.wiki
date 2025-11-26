@@ -2,42 +2,79 @@
 
 ## Overview
 
-This guide explains how to use the RTDIP Forecasting Components developed in the AMOS project for analyzing and forecasting Shell TagMeasurements data.
+This guide explains how to use the RTDIP Forecasting Components for analyzing and forecasting Shell TagMeasurements data.
 
 ## Prerequisites
 
 - Dev container built and running (see Build & Deploy Documentation)
 - Micromamba environment activated: `micromamba activate rtdip-sdk`
-- Data fetched from Azure Storage
+- Raw Shell data available (CSV format)
 
 ## Quick Start
 
-### Using Ready-Made Scripts
+### End-to-End Pipeline
 
-Currently, the easiest way to use the software is through the provided scripts in `amos_team_resources/shell/`:
+The simplest way to run the complete pipeline:
+
+```bash
+# Run full pipeline (preprocessing + training)
+python pipeline_shell_data.py
+```
+
+This script orchestrates:
+1. **Preprocessing**: Load raw data and apply RTDIP transformations
+2. **Training**: Train AutoGluon forecasting models
+
+Each step can be skipped if already completed (checkpointing).
+
+### Pipeline Options
+
+**Skip preprocessing if already done:**
+```bash
+python pipeline_shell_data.py --skip-preprocessing
+```
+
+**Skip training if already done:**
+```bash
+python pipeline_shell_data.py --skip-training
+```
+
+**Custom paths:**
+```bash
+python pipeline_shell_data.py --raw-data ShellData.csv --preprocessed-data processed.csv
+```
+
+**Run on sample data:**
+```bash
+python pipeline_shell_data.py --sample 0.1
+```
+
+### Individual Scripts
+
+If you need more control, run scripts separately in `amos_team_resources/shell/`:
 
 **1. Explore the data:**
 ```bash
 cd shell/exploration
-python3 explore_data.py
+python explore_data.py
 ```
 
 **2. Preprocess data:**
 ```bash
 cd shell/preprocessing
-python3 preprocess_shell_data.py
+python preprocess_shell_data.py
 ```
 
 **3. Train models:**
 ```bash
 cd shell/training
-python3 train_comparison.py
+python train_comparison.py
 ```
 
 **4. Generate visualizations:**
 ```bash
 cd shell/visualisation
-python3 forecasting_visualization.py
+python forecasting_visualization.py
 ```
 
 All outputs are automatically saved to `output_images/`
@@ -53,7 +90,15 @@ If building custom analysis:
 5. **Generate Forecasts** - Predict future values with confidence intervals
 6. **Evaluate** - Calculate MAE, RMSE metrics on test data
 
+## Model Options
 
+**ARIMA** - Standard time series forecasting for single tags
+
+**SARIMA** - Seasonal ARIMA for data with patterns (e.g., 24-hour cycles)
+
+**Auto ARIMA** - Automatically selects best model parameters
+
+**Batch Processing** - Process multiple tags simultaneously
 
 ## Output Files
 
@@ -61,7 +106,7 @@ Results saved to `output_images/`:
 - Forecast plots (actual vs predicted values)
 - Feature importance charts
 - Performance metrics (MAE, RMSE)
-- Model comparison charts
+- Model comparison reports
 
 ## Common Issues
 
@@ -74,15 +119,6 @@ Results saved to `output_images/`:
 **Model convergence:**
 - Use Auto ARIMA for automatic parameter selection
 
-## Structure
-
-```
-shell/
-├── exploration/       # Data exploration scripts
-├── preprocessing/     # Data cleaning scripts
-├── training/         # Model training scripts
-└── visualisation/    # Visualization notebooks
-```
 
 ## Testing
 
@@ -90,6 +126,8 @@ Run test suite:
 ```bash
 pytest tests/ -v
 ```
+
+
 
 
 # Design Documentation
