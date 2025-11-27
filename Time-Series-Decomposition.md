@@ -39,21 +39,3 @@ Extension of STL for time series with multiple seasonal patterns (e.g., daily + 
 
 ### X-11/X-13-ARIMA-SEATS
 Advanced methods used by statistical agencies for official statistics. Handles complex features like trading days, holidays, and provides extensive diagnostics.
-
-## Component Configuration
-
-The RTDIP decomposition component is configurable with the following parameters:
-
-- **method**: Decomposition method (`'stl'`, `'classical'`, `'multiplicative'`)
-- **period**: Seasonal period (e.g., 7 for weekly, 24 for hourly daily patterns)
-- **model**: Model type (`'additive'` or `'multiplicative'`)
-- **seasonal/trend**: Smoother lengths for STL (optional)
-- **robust**: Enable outlier handling for STL (optional)
-
-## Integration with Forecasting
-
-This component integrates with the RTDIP forecasting pipeline (#55):
-- Outputs trend, seasonal, and residual components
-- Provides deseasonalized series for improved model performance
-- Includes visualization of decomposition results
-- Compatible with different datasets and reusable across contexts
