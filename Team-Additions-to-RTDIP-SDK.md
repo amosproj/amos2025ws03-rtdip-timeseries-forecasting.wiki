@@ -73,3 +73,46 @@ This document tracks all new modules added by our team to the RTDIP SDK core rep
 #### MachineLearningInterface
 - **Location:** `src/sdk/python/rtdip_sdk/pipelines/forecasting/interfaces.py`
 - **Purpose:** Base interface for all machine learning forecasting components
+
+## Time Series Decomposition
+
+**Location:** `src/sdk/python/rtdip_sdk/pipelines/decomposition/`
+
+### Pandas Interface
+
+**Location:** `src/sdk/python/rtdip_sdk/pipelines/decomposition/pandas/`
+
+#### Classical Decomposition (`classical_decomposition.py`)
+- Decomposes time series using classical moving average methods with additive or multiplicative models.
+
+#### STL Decomposition (`stl_decomposition.py`)
+- Seasonal-Trend decomposition using Loess for robust trend and seasonal component extraction.
+
+#### MSTL Decomposition (`mstl_decomposition.py`)
+- Multiple Seasonal-Trend decomposition for time series with multiple seasonal patterns.
+
+#### Period Utilities (`period_utils.py`)
+- Calculates seasonal periods automatically from sampling frequency for time series decomposition.
+
+### Spark Interface
+
+**Location:** `src/sdk/python/rtdip_sdk/pipelines/decomposition/spark/`
+
+#### Classical Decomposition (`classical_decomposition.py`)
+- Distributed classical decomposition using Spark for large-scale time series data.
+
+#### STL Decomposition (`stl_decomposition.py`)
+- Distributed STL decomposition with grouped time series support.
+
+#### MSTL Decomposition (`mstl_decomposition.py`)
+- Distributed MSTL decomposition for handling multiple seasonalities at scale.
+
+### Interface Addition
+
+#### PandasDecompositionBaseInterface
+- **Location:** `src/sdk/python/rtdip_sdk/pipelines/decomposition/interfaces.py`
+- **Purpose:** Base interface for all Pandas-based decomposition components
+
+#### SparkDecompositionBaseInterface
+- **Location:** `src/sdk/python/rtdip_sdk/pipelines/decomposition/interfaces.py`
+- **Purpose:** Base interface for all Spark-based decomposition components
