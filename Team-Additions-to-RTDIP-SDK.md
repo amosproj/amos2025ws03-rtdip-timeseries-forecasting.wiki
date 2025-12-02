@@ -36,6 +36,15 @@ This document tracks all new modules added by our team to the RTDIP SDK core rep
 #### Rolling Statistics (`rolling_statistics.py`)
 - Computes rolling window statistics with optional grouping.
 
+#### Drop empty columns (`drop_empty_columns.py`)
+- Detects and drops columns that either consist of only None, NaN or one singular value.
+
+#### Drop columns by NaN percentage (`drop_columns_by_NaN_percentage.py`)
+- Detects and drops columns that consist of n% None or NaN.
+
+#### Select columns by correlation (`select_columns_by_correlation.py`)
+- Reduces a Dataframe to the columns that have a correlation value n with the target variable.
+
 ### Interface Addition
 
 #### PandasDataManipulationBaseInterface
