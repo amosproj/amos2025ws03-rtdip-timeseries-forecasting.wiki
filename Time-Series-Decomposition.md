@@ -29,13 +29,13 @@ Traditional approach using moving averages. Simple and fast, but not robust to o
 ### STL (Seasonal and Trend decomposition using Loess)
 Robust and flexible method using locally weighted regression. Handles outliers well, allows changing seasonal patterns, and is widely considered the gold standard for most applications.
 
-**Key Parameters:**
-- `seasonal`: Length of seasonal smoother
-- `trend`: Length of trend smoother  
-- `robust`: Use robust weights for outlier handling
-
 ### MSTL (Multiple Seasonal Decomposition)
 Extension of STL for time series with multiple seasonal patterns (e.g., daily + weekly + yearly). Useful for high-frequency data like electricity demand or internet traffic.
+
+**Example:**
+
+<img width="1489" height="1490" alt="image" src="https://github.com/user-attachments/assets/b39a1bb5-ce25-4d14-b222-0d5f735d3984" />
+
 
 ### X-11/X-13-ARIMA-SEATS
 Advanced methods used by statistical agencies for official statistics. Handles complex features like trading days, holidays, and provides extensive diagnostics.
