@@ -202,8 +202,9 @@ anomalies = rolling_detector.detect(spark_dataframe)
 
 ## Testing
 ```bash
-python amos_team_resources/anomaly_detection/iqr/visualizeIQR.py
-```
+
+# Run IQR tests
+pytest tests/sdk/python/rtdip_sdk/pipelines/anomaly_detection/spark/test_iqr_anomaly_detection.py -v```
 
 ## Files
 - Implementation: `src/sdk/python/rtdip_sdk/pipelines/anomaly_detection/spark/iqr_anomaly_detection.py`
