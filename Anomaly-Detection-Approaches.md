@@ -170,3 +170,44 @@ Journal of Official Statistics, Vol. 6, No. 1.
 **Sunny, Allen Daniel (2025)**  
 StructuralDecompose: A Modular Framework for Robust Time Series Decomposition in R.  
 arXiv preprint arXiv:2510.04974
+
+
+
+# IQR Anomaly Detection
+
+## Overview
+IQR (Interquartile Range) anomaly detection identifies outliers in time-series data using statistical bounds based on quartiles. Two implementations are available: simple IQR for static data and rolling window IQR for trending data.
+
+## Implementation
+Calculates Q1 (25th percentile) and Q3 (75th percentile) to compute IQR = Q3 - Q1. Values outside [Q1 - 1.5×IQR, Q3 + 1.5×IQR] are flagged as anomalies. IQR is clamped to minimum 1.0 to prevent over-sensitivity.
+
+**Classes:**
+- `IqrAnomalyDetection` - Global statistics across entire dataset
+- `IqrAnomalyDetectionRollingWindow` - Adaptive detection with sliding windows
+
+## Usage
+```python
+from src.sdk.python.rtdip_sdk.pipelines.anomaly_detection.spark.iqr_anomaly_detection import (
+    IqrAnomalyDetection, IqrAnomalyDetectionRollingWindow
+)
+
+# Simple detection
+detector = IqrAnomalyDetection(threshold=1.5)
+anomalies = detector.detect(spark_dataframe)
+
+# Rolling window detection
+rolling_detector = IqrAnomalyDetectionRollingWindow(threshold=1.5, window_size=30)
+anomalies = rolling_detector.detect(spark_dataframe)
+```
+
+## Testing
+```bash
+python amos_team_resources/anomaly_detection/iqr/visualizeIQR.py
+```
+
+## Files
+- Implementation: `src/sdk/python/rtdip_sdk/pipelines/anomaly_detection/spark/iqr_anomaly_detection.py`
+- Visualization: `amos_team_resources/anomaly_detection/iqr/visualizeIQR.py`
+
+## References
+The IQR method uses the standard boxplot rule with a threshold of 1.5 for identifying outliers (Tukey, J.W. "Exploratory Data Analysis", 1977). This implementation follows the RTDIP SDK architecture patterns and mirrors the MAD anomaly detection approach. For additional information, see [NIST Engineering Statistics Handbook on outlier detection](https://www.itl.nist.gov/div898/handbook/prc/section1/prc16.htm).
