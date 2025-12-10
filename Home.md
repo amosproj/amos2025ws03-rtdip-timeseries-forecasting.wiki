@@ -22,3 +22,7 @@ By doing so, we will enhance RTDIP’s functionality and provide the open-source
 To empower organizations with open-source, scalable, and transparent forecasting capabilities that enable data-driven decision-making across industries.
 By extending RTDIP with advanced forecasting and anomaly detection components as well as sector specific datasets, we envision a future where time series insights such as trends, seasonality, and predictive patterns are seamlessly integrated into real-time data pipelines.
 This will allow businesses to understand historical data, anticipate future behavior, optimize operations, and improve efficiency using accessible, community-driven, and production-ready forecasting tools.
+
+---
+
+[Planning Document](https://docs.google.com/spreadsheets/d/18NQKL9_ByLjiEa1_01PRoayLnO9CFDcU9bycDiSfxf4/edit?gid=6#gid=6)
