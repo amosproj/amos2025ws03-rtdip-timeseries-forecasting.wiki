@@ -116,3 +116,12 @@ This document tracks all new modules added by our team to the RTDIP SDK core rep
 #### SparkDecompositionBaseInterface
 - **Location:** `src/sdk/python/rtdip_sdk/pipelines/decomposition/interfaces.py`
 - **Purpose:** Base interface for all Spark-based decomposition components
+
+---
+
+## Data Sources - Python Interface
+
+**Location:** `src/sdk/python/rtdip_sdk/pipelines/sources/python/`
+
+#### Azure Blob Source (`azure_blob.py`)
+- Reads parquet files from Azure Blob Storage without requiring Apache Spark, returning Polars LazyFrames or DataFrames.
