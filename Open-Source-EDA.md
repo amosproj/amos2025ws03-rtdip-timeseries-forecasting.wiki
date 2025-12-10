@@ -253,7 +253,7 @@ Thus, both Forced and Natural Oscillation datasets share the same file structure
 
 ## EDA - Minute-level Load and Renewable Data
 
-We exemplatory analyze `CAISO zone` in this section.
+We exemplatory analyze `CAISO zone 1` in this section.
 
 #### DataFrame Overview
 
