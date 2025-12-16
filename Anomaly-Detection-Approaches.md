@@ -172,6 +172,66 @@ StructuralDecompose: A Modular Framework for Robust Time Series Decomposition in
 arXiv preprint arXiv:2510.04974
 
 
+## Application of MAD AD on the Shell dataset
+
+In this section the application of MAD Anomaly Detection on the Shell dataset is demonstrated. Here we show two exampletory usecases.
+
+### Sensor 1
+
+
+The sensor data is mostly stationary. Towards the end of the TS the sensor data spikes tramendously.
+
+*MAD*:
+
+<img width="1787" height="590" alt="image" src="https://github.com/user-attachments/assets/a2846968-ef02-44b2-bad2-eb4a4841e525" />
+
+MAD shows good results. The approach is capable of detecting the obvious anomaly but also detects one minor spike in the data.
+
+*Rolling MAD*:
+
+<img width="1787" height="590" alt="image" src="https://github.com/user-attachments/assets/ab5b545b-58c5-4fe1-945b-c82ce6cb71a8" />
+
+Same as before. Both major and minor spike are marked as anomaly.
+
+*MAD and Rolling MAD on STL*
+
+<img width="1787" height="590" alt="image" src="https://github.com/user-attachments/assets/83f1599f-154a-4420-bbb2-cfc4fb86db71" />
+<img width="1787" height="590" alt="image" src="https://github.com/user-attachments/assets/1bee5e3a-bc90-480f-b0e6-99b2c84a1ff2" />
+
+Both STL-based approaches perform poorly on this dataset because the underlying signal shows no clear trend or seasonality. The decomposition introduces artificial residuals, which leads to many spurious anomalies in both the global and rolling variants. Consequently, there is no strong optimization need here, as these methods are simply not designed for this type of data.
+
+
+*MAD and Rolling MAD on MSTL:*
+
+<img width="1787" height="590" alt="image" src="https://github.com/user-attachments/assets/0e830873-9836-4171-975e-acfdf71a6b4f" />
+<img width="1787" height="590" alt="image" src="https://github.com/user-attachments/assets/68133cf2-73e3-4325-bf85-b82c6bf7eec6" />
+
+Compared to STL, MSTL decomposes the signal into multiple seasonal components, which stabilizes the residuals even when seasonality is weak or mixed. As a result, global MSTL + MAD performs noticeably better, producing fewer spurious anomalies and clearer separation of true regime changes It correctly flags the obvious spike, but also marks the transition into the spike because the sudden level shift causes a strong deviation in the residuals. Rolling MSTL + MAD performs worse here because the sliding window adapts too quickly to the regime change, normalizing the transition and suppressing most anomalies, so only the final extreme spike remains detectable.
+
+### Sensor 2
+
+The Shell time series exhibit little to no clear seasonality and only weak global trends, while showing frequent regime changes and level shifts driven by operational behavior. Anomalies are therefore mostly contextual rather than isolated point outliers. Since no ground truth labels are available, any interpretation of detected anomalies inherently requires domain knowledge and expert judgment.
+
+*MAD and Rolling MAD*:
+
+<img width="1790" height="590" alt="image" src="https://github.com/user-attachments/assets/02562816-ffa7-436d-a995-26b31b9f9b44" />
+<img width="1790" height="590" alt="image" src="https://github.com/user-attachments/assets/e76aff25-dbe8-417b-8df7-9507cc0068d3" />
+
+Global MAD performs well for detecting isolated point anomalies in approximately stationary segments but struggles with regime changes. Rolling MAD adapts to local distributions, which helps with gradual changes but can also normalize sudden shifts and thus miss relevant events. Decomposition-based approaches (STL/MSTL) only add value when stable seasonal structure exists; in these data, weak seasonality causes residuals to amplify transitions rather than isolate anomalies, explaining the observed behavior without indicating a need for further optimization.
+
+*MAD and Rolling MAD on STL*:
+<img width="1790" height="590" alt="image" src="https://github.com/user-attachments/assets/0c7035d7-1bca-4d4f-a962-9e61234bc904" />
+<img width="1790" height="590" alt="image" src="https://github.com/user-attachments/assets/698066b6-e31c-4f32-8728-4415e81b6c46" />
+
+Both STL-based variants primarily highlight change points and regime transitions rather than isolated point anomalies. After removing smooth components, the residuals emphasize structural breaks in the signal, so anomalous regions cluster around sharp transitions. In the absence of domain knowledge or ground truth, these flagged intervals can reasonably be interpreted as potentially anomalous behavior. The apparent masking effect is therefore expected: instead of single timestamps, entire transition phases are marked because the residual variance remains elevated throughout the change.
+
+*MAD and Rolling MAD on MSTL*:
+
+<img width="1790" height="590" alt="image" src="https://github.com/user-attachments/assets/db1835de-9750-4513-9684-fcd327d7f2ad" />
+<img width="1790" height="590" alt="image" src="https://github.com/user-attachments/assets/24390081-09c4-460e-a038-974691ea753f" />
+
+Using MSTL, the same behavior is observed as with STL, but on more stable residuals due to the separation of multiple seasonal components. Both global and rolling MAD mainly detect the extreme event at the end of the series, while earlier transitions are largely normalized because they occur within a relatively constant regime. The rolling variant further attenuates intermediate transitions, as local statistics adapt quickly once a new level becomes dominant, effectively treating the transition as normal behavior after a short window.
+
 
 # IQR Anomaly Detection
 
