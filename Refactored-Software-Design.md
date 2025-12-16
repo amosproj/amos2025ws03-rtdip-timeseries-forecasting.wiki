@@ -39,6 +39,25 @@ This is an abstraction layer that groups all forecasting model implementations (
 **PreProcessStep**
 This is an abstraction layer that groups all individual preprocessing steps implemented in the project. It provides a unified preprocessing component, regardless of how many concrete preprocess functions or classes exist internally.
 
+## Anomaly Detection
+
+### MAD Anomaly Detection
+
+<img width="941" height="531" alt="image" src="https://github.com/user-attachments/assets/e805674c-77cd-4636-b7d2-fb1998dd87ed" />
+
+The design separates **pipeline-facing components** from **internal algorithm strategies**.
+
+`AnomalyDetectionInterface` extends `PipelineComponentBaseInterface` and therefore defines the **pipeline-facing contract** for anomaly detection components.  
+
+`MadAnomalyDetection` is one **concrete implementation** of this pipeline component contract shown in the diagram. 
+
+The remaining elements serve different roles:
+
+- `MadScorer` is a scoring strategy interface used by `MadAnomalyDetection` via composition.
+  Implementations such as `MadGlobalScorer` and `MadRollingScorer` encapsulate alternative MAD-based scoring behaviors.
+
+- `STLDecomposition` and `MSTLDecomposition` are **standalone pipeline components.**. Wrapper/adaptor logic is used so they can be consumed consistently by `MadAnomalyDetection`.
+
 ## General Forecasting Sequence
 
 <img width="579" height="401" alt="sequence drawio" src="https://github.com/user-attachments/assets/57f1ba47-adfa-46da-9bc8-fa18bab85d6d" />
