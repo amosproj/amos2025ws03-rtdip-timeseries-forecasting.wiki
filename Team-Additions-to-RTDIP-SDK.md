@@ -5,7 +5,7 @@ This document tracks all new modules added by our team to the RTDIP SDK core rep
 
 ## Data Manipulation - With Spark and Pandas Interface
 
-**Location:** `src/sdk/python/rtdip_sdk/pipelines/data_quality/data_manipulation/pandas/` AND `src/sdk/python/rtdip_sdk/pipelines/data_quality/data_manipulation/spark/`
+**Location:** `src/sdk/python/rtdip_sdk/pipelines/data_quality/data_manipulation/pandas/` and `src/sdk/python/rtdip_sdk/pipelines/data_quality/data_manipulation/spark/`
 
 ### New Modules
 
