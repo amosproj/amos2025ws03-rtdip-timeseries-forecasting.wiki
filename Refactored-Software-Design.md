@@ -79,7 +79,7 @@ Multiple Seasonal-Trend decomposition. Handles time series with multiple seasona
 
 Both implementations are available for Pandas and Spark backends.
 
-##Data Quality##
+## Data Quality
   
 A component for ensuring data quality before feeding into the ML pipeline. Key functionality includes:
   - select_columns_by_correlation() - Feature selection based on correlation analysis
