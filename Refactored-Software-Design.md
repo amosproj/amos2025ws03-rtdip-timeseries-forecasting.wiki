@@ -6,7 +6,7 @@ This refactor contains the components currently used in the development scope of
 
 ## Components
 
-<img width="521" height="465" alt="components" src="https://github.com/user-attachments/assets/1a962227-7a16-4459-b68d-f625a6c58747" />
+<img width="451" height="601" alt="Components drawio" src="https://github.com/user-attachments/assets/6cf814c5-9594-4ac6-90f5-e9021eac6adf" />
 
 **DataSource**  
 A mock component that simulates loading data from real RTDIP sources such as Azure Delta tables, Blob Storage, or other cloud providers.
