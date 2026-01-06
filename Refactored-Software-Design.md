@@ -17,12 +17,18 @@ A component that collects all Pandas-based preprocessing steps, including cleani
 **ForecastingModel**  
 A component that groups all forecasting model implementations. In this project it wraps the AutoGluon time-series predictor for training and inference.
 
+**Decomposition**
+A component that performs time series decomposition to extract trend, seasonal, and residual components. Supports STL Decomposition, MSTL Decomposition and Automated period calculation.
+
+**AnomalyDetection**
+A component that identifies anomalies in time series data using statistical methods. Implements the MAD (Median Absolute Deviation) approach with configurable scoring strategies.
+
 **Visualization**  
 A component that takes the model predictions and produces plots or charts for evaluation.
 
 ## Interfaces
 
-<img width="522" height="402" alt="class" src="https://github.com/user-attachments/assets/345873bd-d326-40b9-b76b-91ded1d1c973" />
+<img width="1081" height="391" alt="Interfaces drawio" src="https://github.com/user-attachments/assets/241b75a9-eb48-4d03-b9de-72e3086d7a09" />
 
 **PipelineComponentInterface**  
 This is the base interface for all pipeline components. It defines the common metadata each component must expose: system_type(), required libraries(), and settings().
@@ -32,6 +38,12 @@ Specialized interface for all machine-learning components. It defines the method
 
 **PandasDataManipulationInterface**  
 Specialized interface for all Pandas-based preprocessing components. It defines the apply() method used to transform a DataFrame.
+
+**DecompositionInterface**
+Specialized interface for time series decomposition components. It defines the decompose() method that returns trend, seasonal, and residual components.
+
+**AnomalyDetectionInterface**
+Specialized interface for anomaly detection components. It defines the detect() method that returns a DataFrame with anomaly flags.
 
 **ForecastingModel**
 This is an abstraction layer that groups all forecasting model implementations (for example AutoGluon). It represents the generic forecasting component used in the pipeline, independent of the concrete underlying model class.
