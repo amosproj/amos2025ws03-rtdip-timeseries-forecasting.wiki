@@ -79,11 +79,21 @@ Multiple Seasonal-Trend decomposition. Handles time series with multiple seasona
 
 Both implementations are available for Pandas and Spark backends.
 
-## Data Quality
+## Data Manipulation
   
-A component for ensuring data quality before feeding into the ML pipeline. Key functionality includes:
-  - select_columns_by_correlation() - Feature selection based on correlation analysis
-  - Schema validation and missing value detection
+The design separates pipeline-facing components from cross-cutting validation concerns. PipelineComponentBaseInterface is the root interface for all pipeline components, defining system type, library dependencies, and settings. Three specialized interfaces extend this base:
+
+- DataManipulationBaseInterface defines filter_data() for Spark-based data transformation.
+- PandasDataManipulationBaseInterface defines apply() for Pandas-based local processing.
+- MonitoringBaseInterface defines check() for data quality validation.
+
+Spark Data Manipulation classes (KSigmaAnomalyDetection, MissingValueImputation, FlatlineFilter, etc.) are concrete implementations of DataManipulationBaseInterface for distributed filtering.
+
+NormalizationBaseClass is an abstract base class using the template method pattern. Subclasses (NormalizationMean, NormalizationMinMax, NormalizationZScore) provide specific normalization algorithms.
+
+Pandas Data Manipulation classes (MADOutlierDetection, DatetimeFeatures, etc.) are concrete implementations of PandasDataManipulationBaseInterface for single-machine processing.
+
+Monitoring classes (FlatlineDetection, CheckValueRanges, etc.) are concrete implementations of MonitoringBaseInterface that return quality check results rather than filtered data.
 
 ## General Forecasting Sequence
 
