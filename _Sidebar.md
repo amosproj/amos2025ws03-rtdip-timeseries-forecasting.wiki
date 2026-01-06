@@ -8,7 +8,6 @@
 - [Model Research](Model-Research)
 - [Model and Dataset Selection](Model-and-Dataset-Selection)
 - [Anomaly Detection Approaches](Anomaly-Detection-Approaches)
-- [Azure IQR Anomaly Detection](Azure-IQR-Anomaly-Detection)
 - [Time Series Decomposition](Time-Series-Decomposition)
 
 
