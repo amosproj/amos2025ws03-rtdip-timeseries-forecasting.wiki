@@ -70,6 +70,21 @@ The remaining elements serve different roles:
 
 - `STLDecomposition` and `MSTLDecomposition` are **standalone pipeline components.**. Wrapper/adaptor logic is used so they can be consumed consistently by `MadAnomalyDetection`.
 
+## Time Series Decomposition
+**STLDecomposition**
+Seasonal-Trend decomposition using LOESS. Separates a time series into trend, seasonal, and residual components for a single seasonal period.
+
+**MSTLDecomposition**
+Multiple Seasonal-Trend decomposition. Handles time series with multiple seasonal patterns (e.g., daily and weekly seasonality). Includes automated period calculation for automatic detection of seasonal periods.
+
+Both implementations are available for Pandas and Spark backends.
+
+##Data Quality##
+  
+A component for ensuring data quality before feeding into the ML pipeline. Key functionality includes:
+  - select_columns_by_correlation() - Feature selection based on correlation analysis
+  - Schema validation and missing value detection
+
 ## General Forecasting Sequence
 
 <img width="579" height="401" alt="sequence drawio" src="https://github.com/user-attachments/assets/57f1ba47-adfa-46da-9bc8-fa18bab85d6d" />
