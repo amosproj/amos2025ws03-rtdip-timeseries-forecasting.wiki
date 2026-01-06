@@ -71,6 +71,9 @@ The remaining elements serve different roles:
 - `STLDecomposition` and `MSTLDecomposition` are **standalone pipeline components.**. Wrapper/adaptor logic is used so they can be consumed consistently by `MadAnomalyDetection`.
 
 ## Time Series Decomposition
+
+<img width="402" height="302" alt="Decomp drawio" src="https://github.com/user-attachments/assets/f16d23be-4703-46ef-8b13-bf0e07a4de4e" />
+
 **STLDecomposition**
 Seasonal-Trend decomposition using LOESS. Separates a time series into trend, seasonal, and residual components for a single seasonal period.
 
