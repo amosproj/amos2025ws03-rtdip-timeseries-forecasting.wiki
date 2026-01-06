@@ -235,39 +235,93 @@ Using MSTL, the same behavior is observed as with STL, but on more stable residu
 
 # IQR Anomaly Detection
 
-## Overview
-IQR (Interquartile Range) anomaly detection identifies outliers in time-series data using statistical bounds based on quartiles. Two implementations are available: simple IQR for static data and rolling window IQR for trending data.
+This section documents the design, optimization, and evaluation of an **IQR-based anomaly detection component** applied to the **Shell sensor dataset**.  
+The objective is to improve detection accuracy while ensuring robustness, configurability, and compatibility with the RTDIP framework.
 
-## Implementation
-Calculates Q1 (25th percentile) and Q3 (75th percentile) to compute IQR = Q3 - Q1. Values outside [Q1 - 1.5×IQR, Q3 + 1.5×IQR] are flagged as anomalies. IQR is clamped to minimum 1.0 to prevent over-sensitivity.
 
-**Classes:**
-- `IqrAnomalyDetection` - Global statistics across entire dataset
-- `IqrAnomalyDetectionRollingWindow` - Adaptive detection with sliding windows
+## 1. Raw Signal Overview
 
-## Usage
-```python
-from src.sdk.python.rtdip_sdk.pipelines.anomaly_detection.spark.iqr_anomaly_detection import (
-    IqrAnomalyDetection, IqrAnomalyDetectionRollingWindow
-)
+Before applying anomaly detection, the Shell sensor signal is inspected after preprocessing to understand its baseline behavior, variability, and noise characteristics.
 
-# Simple detection
-detector = IqrAnomalyDetection(threshold=1.5)
-anomalies = detector.detect(spark_dataframe)
 
-# Rolling window detection
-rolling_detector = IqrAnomalyDetectionRollingWindow(threshold=1.5, window_size=30)
-anomalies = rolling_detector.detect(spark_dataframe)
-```
+<img width="1311" height="470" alt="sensor_raw_signal" src="https://github.com/user-attachments/assets/e77a1a91-c0c6-4ef0-8583-09ee8f4499dc" />
 
-## Testing
-```bash
-pytest tests/sdk/python/rtdip_sdk/pipelines/anomaly_detection/spark/test_iqr_anomaly_detection.py -v
-```
+The signal is largely stable within a narrow operating range, with occasional extreme spikes that justify the use of robust, distribution-based methods such as IQR.
 
-## Files
-- Implementation: `src/sdk/python/rtdip_sdk/pipelines/anomaly_detection/spark/iqr_anomaly_detection.py`
-- Visualization: `amos_team_resources/anomaly_detection/iqr/visualizeIQR.py`
+
+## 2. Baseline IQR Anomaly Detection (Global)
+
+A baseline **global IQR** approach is first implemented. Quartiles are computed over the entire time series, and anomalies are defined as values outside fixed IQR bounds.
+
+<img width="1336" height="547" alt="baselineIQRglobal" src="https://github.com/user-attachments/assets/d6fb6c8f-5fe7-41cd-9472-bb9404cd4f99" />
+
+This method reliably detects large outliers but remains conservative and insensitive to local distribution changes.
+
+
+## 3. Local Inspection of Global IQR Anomalies
+
+To better understand the behavior of the global IQR method, a local zoom around detected anomalies is performed.
+
+<img width="1321" height="470" alt="ZOOMofbaselineIQRglobal" src="https://github.com/user-attachments/assets/885aa8ef-32f3-4853-858a-0fb85389b9fb" />
+
+This visualization shows that the global IQR mainly flags extreme spikes, while subtler contextual anomalies remain undetected.
+
+
+## 4. Rolling IQR — Adaptive Anomaly Detection
+
+To overcome the limitations of the global baseline, a **rolling IQR** approach is introduced.  
+Quartiles are computed over a sliding window, allowing thresholds to adapt dynamically to local signal behavior.
+
+
+## 5. Global vs Rolling IQR — High-Level Comparison
+
+A direct comparison highlights the practical impact of the adaptive rolling IQR approach.
+
+<img width="1315" height="547" alt="globalVSrolling" src="https://github.com/user-attachments/assets/90017d9a-f35e-456f-af5f-c937b3f62cca" />
+
+- **Red points** correspond to anomalies detected by the global IQR  
+- **Blue points** correspond to anomalies detected by the rolling IQR  
+
+The rolling IQR detects a significantly larger set of anomalies aligned with local deviations rather than only extreme values.
+
+
+## 6. Clear Comparison View
+
+A focused view is provided to clearly illustrate the difference between both approaches.
+
+<img width="1590" height="590" alt="CLEARviewofglobalVSrolling" src="https://github.com/user-attachments/assets/f22689bd-b6b4-4d7c-a883-9e08366cff25" />
+
+This view emphasizes that the rolling IQR adapts naturally to local signal variations, whereas the global IQR remains overly restrictive.
+
+
+## 7. Sensitivity Analysis — Rolling Window and Threshold
+
+The rolling IQR introduces two key configurable parameters: the rolling window size and the sensitivity factor \( k \).  
+A sensitivity analysis is performed to evaluate their impact on anomaly detection.
+
+<img width="989" height="490" alt="sensitivitytoRollingWindowsize" src="https://github.com/user-attachments/assets/1a1f6d60-538f-4e28-af52-e79ac7c3d7b2" />
+
+Smaller windows increase sensitivity, while larger windows and higher \( k \) values reduce false positives by enforcing more conservative thresholds.
+
+
+## 8. Comparison with Z-Score Detection
+
+To further contextualize the IQR-based approach, a comparison with a classical **Z-score** anomaly detection method is performed.
+
+<img width="1590" height="590" alt="globalVSrollingvszscore" src="https://github.com/user-attachments/assets/0a35c88c-ea0a-427a-bfe1-5793b06be974" />
+
+The rolling IQR demonstrates greater robustness to non-Gaussian distributions and local variance changes compared to the Z-score method.
+
+
+## 9. Summary and Outcome
+
+- The **global IQR** method effectively detects extreme outliers but lacks adaptability  
+- The **rolling IQR** improves detection accuracy by adapting to local signal behavior  
+- Sensitivity and window size are intuitive, configurable parameters  
+- The approach is modular, reusable, and validated on the Shell dataset  
+
+Overall, the rolling IQR represents a clear improvement over the baseline approach and fulfills the task objective of enhancing anomaly detection within the RTDIP framework.
+
 
 ## References
 The IQR method uses the standard boxplot rule with a threshold of 1.5 for identifying outliers (Tukey, J.W. "Exploratory Data Analysis", 1977). This implementation follows the RTDIP SDK architecture patterns and mirrors the MAD anomaly detection approach. For additional information, see [NIST Engineering Statistics Handbook on outlier detection](https://www.itl.nist.gov/div898/handbook/prc/section1/prc16.htm).
