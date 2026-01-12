@@ -1,4 +1,9 @@
-### 🚀 Getting Started & Fundamentals
+### 🏗️ Architecture & Development
+- [User and Build Documentation](Documentation)
+- [Refactored Software Design](Refactored-Software-Design)
+- [Team Additions to RTDIP SDK](Team-Additions-to-RTDIP-SDK)
+
+### 🚀 Fundamentals
 - [Home](Home)
 - [Fundamentals of Time Series Forecasting](Fundamentals-of-Time-Series-Forecasting)
 - [Timeseries Forecasting ML Methods and Libraries](Timeseries-Forecasting-ML-Methods-and-Libraries)
@@ -19,9 +24,3 @@
 - [SCADA Dataset Preprocessing](SCADA-Dataset-Preprocessing)
 - [EIA Refinery Yield Preprocessing](EIA-Refinery-Yield-Preprocessing)
 - [Data Ingestion - Azure Blob Storage](Data-Ingestion-‐-Azure-Blob-Storage)
-
-
-### 🏗️ Architecture & Development
-- [Refactored Software Design](Refactored-Software-Design)
-- [Team Additions to RTDIP SDK](Team-Additions-to-RTDIP-SDK)
-- [Documentation](Documentation)
