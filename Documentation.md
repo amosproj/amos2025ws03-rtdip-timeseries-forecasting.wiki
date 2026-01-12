@@ -14,8 +14,8 @@ Guide for using RTDIP Forecasting Components to analyze and forecast Shell senso
 
 Build Process:
 1. Clone Repository:
-`git clone https://github.com/amosproj/amos2025ws03-rtdip-timeseries-forecasting.git`  
-`cd amos2025ws03-rtdip-timeseries-forecasting`  
+`git clone https://github.com/amosproj/amos2025ws03-rtdip-timeseries-forecasting.git`  <br>
+`cd amos2025ws03-rtdip-timeseries-forecasting`  <br>
 
 2. Build Dev Container:
 - VS Code detects .devcontainer/devcontainer.json
