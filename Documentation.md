@@ -45,33 +45,34 @@ Note: Decomposition and Anomaly Detection is still missing from the pipeline.
 
 ### Pipeline Options:
 Full pipeline with data ingestion
-```export AZURE_ACCOUNT_URL="https://<placeholder>.blob.core.windows.net"
-  export AZURE_CONTAINER_NAME="<placeholder>"
-  export AZURE_SAS_TOKEN="?sv=..."
-  python pipeline_shell_data.py --ingest-format parquet ```
+`export AZURE_ACCOUNT_URL="https://<placeholder>.blob.core.windows.net"`
+`export AZURE_CONTAINER_NAME="<placeholder>"`
+`export AZURE_SAS_TOKEN="?sv=..."`
+`python pipeline_shell_data.py --ingest-format parquet`
 
-- Skip specific steps (if data already exists)
-  python pipeline_shell_data.py --skip-ingestion
-  python pipeline_shell_data.py --skip-preprocessing
-  python pipeline_shell_data.py --skip-flat-detection
-  python pipeline_shell_data.py --skip-flat-filtering
-  python pipeline_shell_data.py --skip-training
-  python pipeline_shell_data.py --skip-visualization
 
-- Custom data paths
-  python pipeline_shell_data.py --raw-data data/ShellData.parquet --preprocessed-data output.parquet
+Skip specific steps (if data already exists)
+`python pipeline_shell_data.py --skip-ingestion`
+`python pipeline_shell_data.py --skip-preprocessing`
+`python pipeline_shell_data.py --skip-flat-detection`
+`python pipeline_shell_data.py --skip-flat-filtering`
+`python pipeline_shell_data.py --skip-training`
+`python pipeline_shell_data.py --skip-visualization`
 
-- Use sample of data (for testing/memory-constrained systems)
-  python pipeline_shell_data.py --sample 0.1
+Custom data paths
+`python pipeline_shell_data.py --raw-data data/ShellData.parquet --preprocessed-data output.parquet`
 
-- Use Plotly for interactive HTML visualizations
-  python pipeline_shell_data.py --use-plotly
+Use sample of data (for testing/memory-constrained systems)
+`python pipeline_shell_data.py --sample 0.1`
 
-- Customize flat sensor detection thresholds
-  python pipeline_shell_data.py --std-threshold 0.05 --unique-ratio-threshold 0.02
+Use Plotly for interactive HTML visualizations
+`python pipeline_shell_data.py --use-plotly`
 
-- Customize outlier detection
-  python pipeline_shell_data.py --n-sigma 5.0
+Customize flat sensor detection thresholds
+`python pipeline_shell_data.py --std-threshold 0.05 --unique-ratio-threshold 0.02`
+
+Customize outlier detection
+`python pipeline_shell_data.py --n-sigma 5.0`
 
 ## Basic Workflow
 
@@ -93,26 +94,26 @@ Full pipeline with data ingestion
 
 ### Training Scripts
 - Option A: AutoGluon Only (train_autogluon_shell.py)
-cd amos_team_resources/shell/training
-python train_autogluon_shell.py
+`cd amos_team_resources/shell/training`
+`python train_autogluon_shell.py`
 Used by the main pipeline. Trains AutoGluon ensemble and saves the model.
 
 - Option B: Model Comparison (train_comparison.py)
-cd amos_team_resources/shell/training
-python train_comparison.py
+`cd amos_team_resources/shell/training`
+`python train_comparison.py`
 Trains and compares AutoGluon, LSTM, and XGBoost. Generates comparison reports.
 
 
 ## Testing
 - Run all tests
-pytest tests/ -v
+`pytest tests/ -v`
 - Run with coverage
-pytest --cov=. --cov-report=xml:cov.xml tests/
+`pytest --cov=. --cov-report=xml:cov.xml tests/`
 - Run specific test modules
-pytest tests/sdk/python/rtdip_sdk/pipelines/forecasting/ -v
+`pytest tests/sdk/python/rtdip_sdk/pipelines/forecasting/ -v`
 
 ## SDK Integration
-
+```python
 from rtdip_sdk.pipelines.sources import PythonAzureBlobSource
 from rtdip_sdk.pipelines.forecasting.spark import LSTMTimeSeries
 from rtdip_sdk.pipelines.visualization.plotly.forecasting import ForecastPlotInteractive
@@ -148,3 +149,4 @@ from rtdip_sdk.pipelines.visualization.plotly.forecasting import ForecastPlotInt
   )
   plot.plot()
   plot.save("forecast.html")
+  ```
