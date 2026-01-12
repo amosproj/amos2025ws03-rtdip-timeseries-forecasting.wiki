@@ -23,14 +23,14 @@ Build Process:
 - Manual rebuild: Ctrl+Shift+P → "Dev Containers: Rebuild Container"
 
 3. Activate Environment:
-conda activate rtdip-sdk
+- `conda activate rtdip-sdk`
 
 ## Quick Start
 
 ### End-to-End Pipeline
 
-cd amos_team_resources/shell
-python pipeline_shell_data.py
+- `cd amos_team_resources/shell`
+- `python pipeline_shell_data.py`
 
 This invokes the AMOS-added workflow:
 1. Data Ingestion - Download data from Azure Blob Storage
