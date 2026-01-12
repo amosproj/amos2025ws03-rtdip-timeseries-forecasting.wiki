@@ -44,11 +44,11 @@ Note: Decomposition and Anomaly Detection is still missing from the pipeline.
 
 
 ### Pipeline Options:
-- Full pipeline with data ingestion
-  export AZURE_ACCOUNT_URL="https://<placeholder>.blob.core.windows.net"
+Full pipeline with data ingestion
+```export AZURE_ACCOUNT_URL="https://<placeholder>.blob.core.windows.net"
   export AZURE_CONTAINER_NAME="<placeholder>"
   export AZURE_SAS_TOKEN="?sv=..."
-  python pipeline_shell_data.py --ingest-format parquet
+  python pipeline_shell_data.py --ingest-format parquet ```
 
 - Skip specific steps (if data already exists)
   python pipeline_shell_data.py --skip-ingestion
