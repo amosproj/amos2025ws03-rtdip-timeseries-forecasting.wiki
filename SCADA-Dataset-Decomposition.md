@@ -1,5 +1,3 @@
-# SCADA Power Output Decomposition
-
 ## Quick Start
 
 **Location:** `amos_team_resources/scada/decomposition/`
