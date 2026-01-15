@@ -21,6 +21,7 @@
 - [Dataset Research](Dataset-Research)
 - [Open Source EDA](Open-Source-EDA)
 - [Shell Dataset Preprocessing](Shell-Dataset-Preprocessing)
+- [Shell Dataset Decomposition](Shell-Dataset-Decomposition)
 - [SCADA Dataset Preprocessing](SCADA-Dataset-Preprocessing)
 - [SCADA Dataset Decomposition](SCADA-Dataset-Decomposition)
 - [EIA Refinery Yield Preprocessing](EIA-Refinery-Yield-Preprocessing)
