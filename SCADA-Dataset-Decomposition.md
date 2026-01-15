@@ -70,13 +70,13 @@ The MSTL decomposition extracts the following components:
 
 ### Raw Data Before Decomposition
 
-<img width="2400" height="750" alt="data_before_decomposition" src="https://github.com/user-attachments/assets/bb1cb015-78d1-4f83-bae1-efb59552f356" />
+<img alt="data_before_decomposition" src="https://github.com/user-attachments/assets/bb1cb015-78d1-4f83-bae1-efb59552f356" />
 
 Shows the averaged power output across all turbines over the full year (2020), resampled to 10-minute intervals.
 
 ### Full Decomposition
 
-<img width="1912" height="2224" alt="decomposition_all_turbines_average" src="https://github.com/user-attachments/assets/95529c26-018e-474c-9f98-c710b2df336e" />
+<img alt="decomposition_all_turbines_average" src="https://github.com/user-attachments/assets/95529c26-018e-474c-9f98-c710b2df336e" />
 
 MSTL decomposition showing:
 - Original signal
@@ -88,7 +88,7 @@ MSTL decomposition showing:
 
 ### 14-Day Zoom
 
-<img width="1912" height="2245" alt="patterns_14days" src="https://github.com/user-attachments/assets/3c8078d2-8eb9-4c8b-9efa-fbba6c84941e" />
+<img alt="patterns_14days" src="https://github.com/user-attachments/assets/3c8078d2-8eb9-4c8b-9efa-fbba6c84941e" />
 
 Zoomed view of the first 14 days to better visualize the daily and weekly patterns.
 
