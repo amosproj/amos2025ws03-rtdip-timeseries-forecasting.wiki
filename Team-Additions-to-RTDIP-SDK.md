@@ -125,3 +125,50 @@ This document tracks all new modules added by our team to the RTDIP SDK core rep
 
 #### Azure Blob Source (`azure_blob.py`)
 - Reads parquet files from Azure Blob Storage without requiring Apache Spark, returning Polars LazyFrames or DataFrames.
+
+
+## Visualization - Matplotlib & Plotly
+
+**Location:** `src\sdk\python\rtdip_sdk\pipelines\visualization`
+
+#### Visualization Configuration (src\sdk\python\rtdip_sdk\pipelines\visualization\config.py)
+- Defines standardized colors, styles, figure sizes, and metric formats to ensure consistent visualizations across all components.
+
+#### Utility Functions (src\sdk\python\rtdip_sdk\pipelines\visualization\utils.py)
+- Provides reusable helper functions for plot setup, saving, formatting axes, data preparation, and common visualization tasks.
+
+#### Data Validation (src\sdk\python\rtdip_sdk\pipelines\visualization\validation.py) 
+- Handles column aliasing, input validation, type coercion, and descriptive error messages for visualization data preparation.
+
+
+### Matplotlib 
+
+**Location:** `src\sdk\python\rtdip_sdk\pipelines\visualization\matplotlib` 
+
+#### Anomaly Detection Plot (src\sdk\python\rtdip_sdk\pipelines\visualization\matplotlib\anomaly_detection.py)
+- ?
+
+#### Model Comparison (src\sdk\python\rtdip_sdk\pipelines\visualization\matplotlib\comparison.py)
+- Creates bar charts, leaderboards, overlay plots, and distribution comparisons for evaluating multiple forecasting models.
+
+#### Time Series Decomposition (src\sdk\python\rtdip_sdk\pipelines\visualization\matplotlib\decomposition.py)
+- Generates multi-panel plots showing original signal, trend, seasonal components, and residuals from STL/MSTL decomposition.
+
+#### Forecasting Plots (src\sdk\python\rtdip_sdk\pipelines\visualization\matplotlib\forecasting.py)
+- Produces forecast visualizations with confidence intervals, residual analysis, scatter plots, and comprehensive dashboards.
+
+### Plotly
+
+**Location:** `src\sdk\python\rtdip_sdk\pipelines\visualization\plotly` 
+
+#### Anomaly Detection 
+- ?
+
+#### Model Comparison (src\sdk\python\rtdip_sdk\pipelines\visualization\plotly\comparison.py)
+- Builds interactive bar charts, model overlays, and forecast distribution box plots for comparing model performance.
+
+#### Decomposition (src\sdk\python\rtdip_sdk\pipelines\visualization\plotly\decomposition.py)
+- Renders interactive decomposition plots with linked zoom, range sliders, and statistical dashboards showing variance analysis.
+
+#### Forecasting (src\sdk\python\rtdip_sdk\pipelines\visualization\plotly\forecasting.py)
+- Generates interactive forecast plots with confidence intervals, residual analysis, and scatter plots with hover details.
