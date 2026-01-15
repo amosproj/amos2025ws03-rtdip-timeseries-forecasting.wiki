@@ -22,6 +22,7 @@
 - [Open Source EDA](Open-Source-EDA)
 - [Shell Dataset Preprocessing](Shell-Dataset-Preprocessing)
 - [SCADA Dataset Preprocessing](SCADA-Dataset-Preprocessing)
+- [SCADA Dataset Decomposition](SCADA-Dataset-Decomposition)
 - [EIA Refinery Yield Preprocessing](EIA-Refinery-Yield-Preprocessing)
 - [3W Dataset Preprocessing](3W-Dataset-(Petrobras))
 - [Data Ingestion - Azure Blob Storage](Data-Ingestion-‐-Azure-Blob-Storage)
