@@ -172,3 +172,8 @@ This document tracks all new modules added by our team to the RTDIP SDK core rep
 
 #### Forecasting (src\sdk\python\rtdip_sdk\pipelines\visualization\plotly\forecasting.py)
 - Generates interactive forecast plots with confidence intervals, residual analysis, and scatter plots with hover details.
+
+### Interface Addition
+
+#### Interfaces (src\sdk\python\rtdip_sdk\pipelines\visualization\interfaces.py)
+- Defines abstract base classes for visualization components. Ensures consistent APIs across Matplotlib and Plotly implementations.
