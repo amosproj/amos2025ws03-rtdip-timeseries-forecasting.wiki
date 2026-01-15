@@ -1,5 +1,3 @@
-# Shell Sensor Time Series Decomposition
-
 ## Quick Start
 
 **Location:** `amos_team_resources/shell/decomposition/`
