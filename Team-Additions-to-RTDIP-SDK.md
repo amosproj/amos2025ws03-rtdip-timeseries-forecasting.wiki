@@ -68,6 +68,12 @@ This document tracks all new modules added by our team to the RTDIP SDK core rep
 #### XGBoost TimeSeries (`xgboost_timeseries.py`)
 - Gradient boosting for time series with feature engineering.
 
+#### CatBoost TimeSeries (`catboost_timeseries_refactored.py`)
+- Gradient boosting for time series with feature engineering.
+
+#### Prophet (`prophet.py`)
+- Time series forecasting with meta's model prophet.
+
 ### Interface Addition
 
 #### MachineLearningInterface
