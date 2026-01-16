@@ -80,6 +80,12 @@ This document tracks all new modules added by our team to the RTDIP SDK core rep
 - **Location:** `src/sdk/python/rtdip_sdk/pipelines/forecasting/interfaces.py`
 - **Purpose:** Base interface for all machine learning forecasting components
 
+### Helper Script Addition
+
+#### Prediction Evaluation 
+- **Location:** `src/sdk/python/rtdip_sdk/pipelines/forecasting/prediction_evaluation.py`
+- **Purpose:** Contains importable functions for evaluating ML predictions by calculating various metrics
+
 ## Time Series Decomposition
 
 **Location:** `src/sdk/python/rtdip_sdk/pipelines/decomposition/`
