@@ -2,11 +2,11 @@
 This document tracks all new modules added by our team to the RTDIP SDK core repository.
 
 **Changes were made to the following subfolders / files:**
-* SDK components (covered in detail on this page): src/sdk/python/rtdip_sdk/pipelines/ 
-* SDK component tests: tests/sdk/rtdip_sdk/pipelines 
-* SDK component documentation: docs/sdk/code-reference/pipelines 
-* Documentation linking: mkdocs.yml 
-* Environment updates: environment.yml
+* SDK components (covered in detail on this page):            src/sdk/python/rtdip_sdk/pipelines/ 
+* SDK component tests:                                        tests/sdk/rtdip_sdk/pipelines 
+* SDK component documentation:                                docs/sdk/code-reference/pipelines 
+* Documentation linking:                                      mkdocs.yml 
+* Environment updates:                                        environment.yml
 
 ---
 
