@@ -39,6 +39,7 @@ This document tracks all new modules added by our team to the RTDIP SDK core rep
 
 #### One-Hot Encoding (`one_hot_encoding.py`)
 - Performs one-hot encoding on categorical columns.
+- NOTE: The spark version of this component was already part of the repository at "src/sdk/python/rtdip_sdk/pipelines/transformers/spark/machine_learning/one_hot_encoding.py"
 
 #### Rolling Statistics (`rolling_statistics.py`)
 - Computes rolling window statistics with optional grouping.
