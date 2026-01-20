@@ -1,3 +1,7 @@
+## General Information
+
+The 3W Dataset consists of 1.984 CSV files. Each file is a Independent time series. It does not make sense to merge these files into one dataframe as they are independent of each other. The different time series are all rather short (according to my observations) which makes it hard to apply TS forecasting here.
+
 ## Overview
 
 The **3W Dataset** is a real industrial time-series dataset collected from **Petrobras offshore oil wells**.  
@@ -12,19 +16,19 @@ It is used as a benchmark dataset for **fault/anomaly detection** in industrial 
 
 ## Dataset Structure
 
-The dataset is organized into **folders labeled from `0` to `8`** (as provided in the repository structure).
+The dataset is organized into **folders labeled from `0` to `8`** (as provided in the repository structure). Each folder holds a different type of anomaly.
 
 ```text
 data/
-├── 0/
-├── 1/
-├── 2/
-├── 3/
-├── 4/
-├── 5/
-├── 6/
-├── 7/
-└── 8/
+├── 0/ -> Normal, no anomalies
+├── 1/ -> Abrupt Increase of BSW
+├── 2/ -> Spurious Closure of DHSV
+├── 3/ -> Severe Slugging
+├── 4/ -> Flow Instability
+├── 5/ -> Rapid Productivity Loss
+├── 6/ -> Quick Restriction in PCK
+├── 7/ -> Scaling in PCK
+└── 8/ -> Hydrate in Production Line
 ```
 
 Each folder contains multiple CSV files.
@@ -34,7 +38,8 @@ Each CSV file corresponds to <strong>one well recording over time</strong> (a si
 <p>The label is stored in the <code>class</code> column <strong>per timestamp</strong>:</p>
 <ul>
 <li><code>class = 0</code> → <strong>Normal</strong></li>
-<li><code>class = 1</code> → <strong>Fault</strong></li>
+<li><code>class = 10(1-8)</code> → <strong>Transition from normal to fault. Last number depends on the kind of anomaly</strong></li>
+<li><code>class = (1-8)</code> → <strong>Fault. The exact number depends on the kind of anomaly</strong></li>
 </ul>
 <p>Important:</p>
 <ul>
