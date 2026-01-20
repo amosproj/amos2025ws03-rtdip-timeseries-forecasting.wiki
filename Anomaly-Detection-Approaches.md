@@ -323,5 +323,135 @@ The rolling IQR demonstrates greater robustness to non-Gaussian distributions an
 Overall, the rolling IQR represents a clear improvement over the baseline approach and fulfills the task objective of enhancing anomaly detection within the RTDIP framework.
 
 
+# Anomaly Detection on the 3W Dataset
+
+## Overview
+
+This section documents the application and evaluation of the existing **RTDIP anomaly detection approaches** on the **3W Dataset**, a real-world industrial dataset containing oil well sensor measurements with labeled fault events.
+
+The goal of this task is to **demonstrate and evaluate anomaly detection functionality**.
+
+
+## Dataset Description
+
+The **3W Dataset** contains multivariate time-series data collected from offshore oil wells operated by Petrobras.
+
+- **Sampling frequency:** 1 Hz  
+- **Sensors:** Pressure, temperature, and flow-related signals  
+- **Label (`class` column):**
+  - `0` → Normal operation
+  - `> 0` → Fault present (multiple fault types)
+
+The dataset was preprocessed using the `ThreeWPreprocessing` component and exported in **Parquet format**, making it suitable for further processing and evaluation.
+
+
+## Preprocessing Output Format
+
+The preprocessing pipeline produces a structured dataset with the following properties:
+
+- Standardized and sorted timestamps
+- Clean numeric sensor values (no missing values)
+- Scenario and well traceability
+- Efficient storage format for downstream pipelines
+
+**Output format:**
+- `Parquet` (primary)
+- Compatible with:
+  - Decomposition pipelines
+  - Anomaly detection components
+  - Future machine learning models
+
+
+## Anomaly Detection Approach
+
+The anomaly detection method employed in this evaluation is **Interquartile Range (IQR) anomaly detection**, applied independently to each sensor based on the existing RTDIP implementation. IQR is used as a **baseline statistical anomaly detector** because it requires no training, is easy to interpret, and is commonly used in industrial monitoring systems. This makes it an ideal starting point for evaluating anomaly detection functionality on real-world industrial datasets.
+
+## Evaluation Methodology
+
+### Ground Truth Definition
+A data point is considered faulty if:
+```text
+class > 0
+```
+
+### Anomaly Prediction
+A data point is considered anomalous if it is flagged by the IQR detector.
+
+### Metrics Computed
+For each sensor:
+
+- Precision
+- Recall
+- F1-score
+
+These metrics measure how well detected anomalies align with real fault labels.
+
+
+The evaluation uses three standard classification metrics to assess detector performance. 
+**Precision** measures the proportion of detected anomalies that correspond to actual faults, answering the question "when the detector flags an anomaly, how often is it correct?" **Recall** (also known as sensitivity or true positive rate) measures the proportion of actual faults that were successfully detected, answering "of all the real faults, how many did we catch?" The **F1-score** is the harmonic mean of precision and recall, providing a single metric that balances both concerns. An F1-score reaches its best value at 1 (perfect precision and recall) and worst at 0. These metrics collectively measure how well detected anomalies align with real fault labels, with high precision indicating reliable detections and high recall indicating comprehensive fault coverage.
+
+
+## Quantitative Results
+<img width="331" height="187" alt="Screenshot 2026-01-20 at 12 48 07 PM" src="https://github.com/user-attachments/assets/e1e9c6cd-9a43-4a89-96dd-2753801ffad9" />
+
+
+
+## Interpretation of Results
+
+- **High precision** across most sensors indicates that detected anomalies are usually real faults.
+- **Low recall** is expected, as many faults do not produce extreme statistical outliers.
+- **Temperature-based sensors** show stronger anomaly–fault alignment than pressure or flow signals.
+- These results are consistent with the limitations of simple statistical detectors.
+
+
+## Precision–Recall Analysis
+
+A precision–recall curve was computed to visualize the trade-off between precision and recall.
+
+**Observed behavior:**
+- High precision at low recall
+- Gradual precision decrease as recall increases
+- This confirms the conservative nature of the IQR detector.
+
+### 📊 Precision–Recall Curve
+<img width="448" height="348" alt="Screenshot 2026-01-20 at 12 25 38 PM" src="https://github.com/user-attachments/assets/4a98c338-b257-4ca7-a3e4-3570073f7030" />
+
+
+## Visual Analysis
+
+Additional plots were generated to better understand anomaly behavior over time.
+
+### 📉 Confusion matrix
+<img width="402" height="335" alt="Screenshot 2026-01-20 at 12 27 19 PM" src="https://github.com/user-attachments/assets/95b6eb2f-9797-4134-bcd7-b02380c7f37f" />
+
+
+### 📉 Sensor Signal with Detected Anomalies
+<img width="825" height="322" alt="Screenshot 2026-01-20 at 12 26 16 PM" src="https://github.com/user-attachments/assets/58b2ee14-e3a3-4b90-9821-28b789a07baa" />
+
+
+## Key Observations
+
+- Statistical anomalies do not fully overlap with operational fault labels.
+- The IQR method is effective for detecting strong, localized deviations.
+- Gradual or contextual faults require more advanced detection techniques.
+
+
+## Best-Performing Sensor
+
+Among the evaluated signals, **T-JUS-CKP** achieved the highest F1-score, indicating the best balance between precision and recall.
+
+This sensor is a strong candidate for:
+- Further decomposition-based detection
+- Rolling-window anomaly detection
+- Model-based approaches
+
+## Conclusion
+
+The RTDIP IQR anomaly detection approach was successfully applied to the 3W Dataset.
+
+- All evaluation metrics were computed and logged.
+- The results demonstrate both the strengths and limitations of statistical anomaly detection.
+- This evaluation provides a solid baseline for more advanced anomaly detection methods.
+
 ## References
 The IQR method uses the standard boxplot rule with a threshold of 1.5 for identifying outliers (Tukey, J.W. "Exploratory Data Analysis", 1977). This implementation follows the RTDIP SDK architecture patterns and mirrors the MAD anomaly detection approach. For additional information, see [NIST Engineering Statistics Handbook on outlier detection](https://www.itl.nist.gov/div898/handbook/prc/section1/prc16.htm).
