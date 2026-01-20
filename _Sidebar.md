@@ -1,6 +1,6 @@
 ### 🏗️ Architecture & Development
 - [User and Build Documentation](Documentation)
-- [Design Documentation](Refactored-Software-Design)
+- [Design Documentation](Design Documentation)
 - [Team Additions to RTDIP SDK](Team-Additions-to-RTDIP-SDK)
 
 ### 🚀 Fundamentals
