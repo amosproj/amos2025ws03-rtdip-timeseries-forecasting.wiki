@@ -166,7 +166,7 @@ This document tracks all new modules added by our team to the RTDIP SDK core rep
 **Location:** `src\sdk\python\rtdip_sdk\pipelines\visualization\matplotlib` 
 
 #### Anomaly Detection Plot (src\sdk\python\rtdip_sdk\pipelines\visualization\matplotlib\anomaly_detection.py)
-- ?
+- matplotlib-based visualization component that plots time series sensor data with detected anomalies highlighted as markers, offering hover tooltips and exportable HTML or static image outputs.
 
 #### Model Comparison (src\sdk\python\rtdip_sdk\pipelines\visualization\matplotlib\comparison.py)
 - Creates bar charts, leaderboards, overlay plots, and distribution comparisons for evaluating multiple forecasting models.
@@ -182,7 +182,7 @@ This document tracks all new modules added by our team to the RTDIP SDK core rep
 **Location:** `src\sdk\python\rtdip_sdk\pipelines\visualization\plotly` 
 
 #### Anomaly Detection 
-- ?
+- Plotly-based visualization component that plots time series sensor data with detected anomalies highlighted as markers, offering hover tooltips and exportable HTML or static image outputs.
 
 #### Model Comparison (src\sdk\python\rtdip_sdk\pipelines\visualization\plotly\comparison.py)
 - Builds interactive bar charts, model overlays, and forecast distribution box plots for comparing model performance.
