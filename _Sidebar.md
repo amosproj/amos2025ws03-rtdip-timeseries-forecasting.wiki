@@ -1,5 +1,5 @@
 ### 🏗️ Architecture & Development
-- [User and Build Documentation](Documentation)
+- [User and Build Documentation](https://github.com/amosproj/amos2025ws03-rtdip-timeseries-forecasting/wiki/User-and-Build-Documentation)
 - [Design Documentation](https://github.com/amosproj/amos2025ws03-rtdip-timeseries-forecasting/wiki/Design-Documentation)
 - [Team Additions to RTDIP SDK](Team-Additions-to-RTDIP-SDK)
 
