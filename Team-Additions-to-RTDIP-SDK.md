@@ -137,7 +137,45 @@ This document tracks all new modules added by our team to the RTDIP SDK core rep
 - **Location:** `src/sdk/python/rtdip_sdk/pipelines/decomposition/interfaces.py`
 - **Purpose:** Base interface for all Spark-based decomposition components
 
----
+## Anomaly Detection
+
+**Location:**
+```
+src/sdk/python/rtdip_sdk/pipelines/anomaly_detection/
+```
+
+### Spark Interface
+
+**Location:**
+```
+src/sdk/python/rtdip_sdk/pipelines/anomaly_detection/spark/
+```
+
+### IQR Anomaly Detection
+
+**Location:**
+```
+src/sdk/python/rtdip_sdk/pipelines/anomaly_detection/spark/iqr/
+```
+
+#### Components
+
+- **IQR Anomaly Detection** (`iqr_anomaly_detection.py`)  
+  Statistical anomaly detection using Interquartile Range (IQR) thresholds, supporting global and rolling-window detection on time series data.
+
+- **Decomposition IQR Anomaly Detection** (`decomposition_iqr_anomaly_detection.py`)  
+  Applies IQR anomaly detection on decomposed time series components (e.g. residuals) for improved sensitivity.
+
+#### Interface Addition
+
+**IQR Configuration Interface**
+
+**Location:**
+```
+src/sdk/python/rtdip_sdk/pipelines/anomaly_detection/spark/iqr/interfaces.py
+```
+
+Defines configuration parameters for IQR-based anomaly detection components.
 
 ## Data Sources - Python Interface
 
