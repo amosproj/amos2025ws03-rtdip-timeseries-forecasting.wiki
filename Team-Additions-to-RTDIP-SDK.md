@@ -150,7 +150,6 @@ src/sdk/python/rtdip_sdk/pipelines/anomaly_detection/
 ```
 src/sdk/python/rtdip_sdk/pipelines/anomaly_detection/spark/
 ```
-
 ### IQR Anomaly Detection
 
 **Location:**
@@ -177,13 +176,37 @@ src/sdk/python/rtdip_sdk/pipelines/anomaly_detection/spark/iqr/interfaces.py
 
 Defines configuration parameters for IQR-based anomaly detection components.
 
+### MAD Anomaly Detection
+
+**Location:**
+```
+src/sdk/python/rtdip_sdk/pipelines/anomaly_detection/spark/mad/
+```
+
+#### Components
+
+- **MAD Anomaly Detection** (`mad_anomaly_detection.py`)  
+  Introduces MAD-based anomaly detection classes, including support for decomposition-based detection.
+
+
+#### Interface Addition
+
+**MAD Scorer Interface**
+
+**Location:**
+```
+src/sdk/python/rtdip_sdk/pipelines/anomaly_detection/spark/mad/interfaces.py
+```
+Defines the MAD scorer interface used by detection components.
+
+
+
 ## Data Sources - Python Interface
 
 **Location:** `src/sdk/python/rtdip_sdk/pipelines/sources/python/`
 
 #### Azure Blob Source (`azure_blob.py`)
 - Reads parquet files from Azure Blob Storage without requiring Apache Spark, returning Polars LazyFrames or DataFrames.
-
 
 ## Visualization - Matplotlib & Plotly
 
