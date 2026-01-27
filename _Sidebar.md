@@ -28,3 +28,7 @@
 - [EIA Refinery Yield Preprocessing](EIA-Refinery-Yield-Preprocessing)
 - [3W Dataset Preprocessing](3W-Dataset-(Petrobras))
 - [Data Ingestion - Azure Blob Storage](Data-Ingestion-‐-Azure-Blob-Storage)
+
+
+### Bugs
+- [Python Compatibility Fix](Python-Compatibility-Fix-(Issue-%23116))
