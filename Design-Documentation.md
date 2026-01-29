@@ -1,6 +1,6 @@
 # Sytemarchitecture Refactored 
 
-This is a refactor of the original System Architecture delivered during sprint 02. 
+This is a refactor of the original System Architecture delivered during sprint 02 in regards to issue items [#46](https://github.com/amosproj/amos2025ws03-rtdip-timeseries-forecasting/issues/46) and [#89](https://github.com/amosproj/amos2025ws03-rtdip-timeseries-forecasting/issues/89). 
 
 This refactor contains the components currently used in the development scope of this project.
 
